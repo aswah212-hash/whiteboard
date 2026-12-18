@@ -1,831 +1,706 @@
-```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>أستوديو الوايت بورد برو — نسخة التليفون</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Arabic Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            tajawal: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
-            cairo: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
-            plex: ['"IBM Plex Sans Arabic"', 'Cairo', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            studio: {
-              bg: '#080c14',
-              panel: '#101624',
-              card: '#172033',
-              card2: '#1d2840',
-              border: '#26334d',
-              primary: '#3b82f6',
-              emerald: '#10b981',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #080c14;
-      color: #f1f5f9;
-      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
-      overscroll-behavior-y: none;
-    }
-    input[type="range"] {
-      accent-color: #3b82f6;
-      height: 6px;
-      border-radius: 9999px;
-      cursor: pointer;
-    }
-    .checker-bg {
-      background-image:
-        linear-gradient(45deg, #243047 25%, transparent 25%),
-        linear-gradient(-45deg, #243047 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #243047 75%),
-        linear-gradient(-45deg, transparent 75%, #243047 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-    .custom-scroll::-webkit-scrollbar-track { background: #080c14; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #26334d; border-radius: 999px; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .color-input {
-      -webkit-appearance: none;
-      appearance: none;
-      border: 1px solid #26334d;
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .color-input::-webkit-color-swatch-wrapper { padding: 0; }
-    .color-input::-webkit-color-swatch { border: none; border-radius: 7px; }
-    .tab-active {
-      background: #3b82f6 !important;
-      color: #ffffff !important;
-      border-color: #3b82f6 !important;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
-    }
-    #stageWrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
-      border: 1px solid #26334d;
-    }
-    #stageWrapper.ratio-9-16 {
-      aspect-ratio: 9 / 16;
-      height: min(44vh, 500px);
-      width: auto;
-    }
-    #stageWrapper.ratio-16-9 {
-      aspect-ratio: 16 / 9;
-      width: 100%;
-      max-width: 760px;
-      height: auto;
-    }
-    @media (min-width: 1024px) {
-      #stageWrapper.ratio-9-16 { height: min(calc(100vh - 230px), 680px); }
-      #stageWrapper.ratio-16-9 { max-width: 860px; }
-    }
-    #safeZonesOverlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 15;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>أستوديو الوايت بورد برو</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&family=Noto+Kufi+Arabic:wght@500;700&family=Tajawal:wght@500;700;800&display=swap](https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&family=Noto+Kufi+Arabic:wght@500;700&family=Tajawal:wght@500;700;800&display=swap)" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--s1:#131d31;--s2:#1b2842;--bd:#2a3a5c;--tx:#f1f5f9;--mu:#94a3b8;--pr:#2563eb;--ok:#10b981;--er:#ef4444;--wn:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:'Cairo','Tajawal',system-ui,-apple-system,sans-serif;overflow-x:hidden;min-height:100%}
+button,input,select,textarea{font-family:inherit;font-size:13px;color:var(--tx)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--s2);border-radius:10px;padding:7px 10px;font-weight:700}
+button:active{transform:scale(.97)}
+button.pr{background:var(--pr);border-color:var(--pr);color:#fff}
+button.ok{background:var(--ok);border-color:var(--ok);color:#052e1e}
+button.er{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.55);color:#fca5a5}
+button.wn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.55);color:#fde68a}
+button.sm{padding:5px 8px;font-size:12px;border-radius:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:7px 8px;width:100%;outline:none}
+input[type=range]{accent-color:var(--pr);width:100%}
+input[type=color]{border:1px solid var(--bd);background:var(--bg);border-radius:8px;height:34px;width:48px;padding:2px}
+.app{max-width:900px;margin:0 auto;padding:9px 9px 70px}
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:9px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.bico{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#10b981,#2563eb);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.brand h1{margin:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--s2);border:1px solid var(--bd);color:var(--mu);white-space:nowrap;flex-shrink:0}
+.chip.saved{color:#6ee7b7;border-color:rgba(16,185,129,.55)}
+.chip.dirty{color:#fde68a;border-color:rgba(245,158,11,.55)}
+.tctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:2px;gap:2px}
+.seg button{border:none;background:transparent;padding:5px 8px;font-size:12px;border-radius:8px;color:var(--mu)}
+.seg button.on{background:var(--pr);color:#fff}
+.tctrl select{width:auto;min-width:86px;padding:6px 7px;font-size:12px}
+.expb{margin-inline-start:auto;padding:7px 12px}
+.banner{display:none;background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(16,185,129,.18));border:1px solid rgba(59,130,246,.6);border-radius:13px;padding:10px;margin-bottom:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.banner.show{display:flex}
+.banner p{margin:0;font-size:12.5px;font-weight:700}
+.stageOuter{display:flex;justify-content:center;align-items:center;background:#070c16;border-radius:12px;padding:8px;min-height:210px;position:relative;overflow:hidden}
+.cbox{position:relative;display:inline-block;line-height:0;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);background:#fff;max-width:100%}
+#stageCanvas{display:block;max-width:100%;max-height:42vh;width:auto;height:auto}
+.pill{position:absolute;top:14px;right:14px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.3);color:#f8fafc;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none;display:flex;align-items:center;gap:5px;z-index:6}
+.dot{width:7px;height:7px;border-radius:50%;background:#10b981}
+.pill.busy .dot{background:#f59e0b}
+.sz{position:absolute;inset:0;pointer-events:none;display:none;z-index:5;font-size:10px;font-weight:700;color:rgba(255,255,255,.92)}
+.sz.show{display:block}
+.szZ{position:absolute;background:rgba(239,68,68,.22);border:1px dashed rgba(248,113,113,.9);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:2px;text-shadow:0 1px 2px #000}
+.szF{position:absolute;border:1.5px dashed rgba(16,185,129,.85)}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(15,23,42,.05);padding:14px;text-align:center;z-index:4}
+.empty p{margin:0;color:#334155;font-size:12.5px;font-weight:700;max-width:230px;line-height:1.45}
+.empty.dk p{color:#e2e8f0}
+.pbar{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.tl{display:flex;align-items:center;gap:7px}
+.tc{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;min-width:36px;text-align:center}
+.crow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.grp{display:flex;align-items:center;gap:6px}
+.crow select{width:auto;min-width:78px;padding:5px 7px;font-size:12px}
+.playb{width:42px;height:36px;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+@media(min-width:680px){.tabs{grid-template-columns:repeat(6,1fr)}}
+.tab{display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 4px;font-size:12.5px;background:var(--s1);border:1px solid var(--bd);color:var(--mu);border-radius:11px}
+.tab.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.box h2{margin:0 0 7px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.box h3{margin:10px 0 6px;font-size:12px;color:var(--mu)}
+.hint{font-size:11.5px;color:var(--mu);line-height:1.5;margin:4px 0 8px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11.5px;font-weight:700;color:#cbd5e1;display:flex;justify-content:space-between}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:5px 0;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--pr)}
+.bgrp{border:1px solid #334873;border-radius:13px;background:rgba(19,29,49,.75);padding:8px;margin-bottom:9px}
+.bhd{background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(15,23,42,.45));border:1px solid rgba(59,130,246,.35);border-radius:10px;padding:8px;margin-bottom:8px}
+.bhdt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.bbadge{background:var(--pr);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.sc{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:7px}
+.sc:last-child{margin-bottom:0}
+.sct{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.thumb{width:64px;height:64px;border-radius:8px;background:#fff;object-fit:contain;border:1px solid var(--bd);flex-shrink:0}
+.scm{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.scha{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.snum{font-size:11px;font-weight:800;color:#93c5fd;background:rgba(37,99,235,.2);padding:2px 7px;border-radius:6px}
+.mbtns{display:flex;gap:4px;flex-wrap:wrap}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tbtn{padding:7px 5px;border-radius:10px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--bd)}
+.tbtn.on{border-color:var(--pr);background:rgba(37,99,235,.16)}
+.sw{width:100%;height:20px;border-radius:5px;border:1px solid rgba(255,255,255,.2)}
+.hlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+@media(min-width:600px){.hlist{grid-template-columns:repeat(3,1fr)}}
+.hitem{background:var(--bg);border:2px solid var(--bd);border-radius:11px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.hitem.sel{border-color:var(--ok)}
+.checker{background-image:linear-gradient(45deg,#334155 25%,transparent 25%),linear-gradient(-45deg,#334155 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#334155 75%),linear-gradient(-45deg,transparent 75%,#334155 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;background-color:#1e293b}
+.hprev{position:relative;width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hprev img{max-width:100%;max-height:100%;object-fit:contain}
+.tipdot{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:rgba(239,68,68,.92);transform:translate(-50%,-50%);pointer-events:none}
+.pitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:6px;flex-wrap:wrap}
+.mbd{position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
+.mbd.show{display:flex}
+.mdl{background:var(--s1);border:1px solid var(--bd);border-radius:15px;padding:13px;width:100%;max-width:430px;max-height:92vh;overflow-y:auto}
+.mdl h2{margin:0 0 6px;font-size:15px}
+.calbox{position:relative;width:100%;border-radius:11px;overflow:hidden;border:1px solid var(--bd);margin:8px 0;display:flex;align-items:center;justify-content:center;touch-action:none}
+.calbox canvas{display:block;max-width:100%;max-height:290px;cursor:crosshair}
+.ptrack{height:12px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--bd);margin:9px 0}
+.pfill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#10b981)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(24px);background:#0f172a;color:#f8fafc;border:1px solid #3b82f6;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:200;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hid{display:none}
+.info{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:12px;color:#e2e8f0}
+.lprev{max-width:64px;max-height:64px;border-radius:8px;border:1px solid var(--bd);object-fit:contain;background:#1e293b;padding:3px}
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-studio-bg text-slate-100">
-
-  <!-- ==================== STICKY TOP HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-studio-panel/95 backdrop-blur border-b border-studio-border px-3 py-2">
-    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center shrink-0 shadow">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-sm sm:text-base font-extrabold text-white truncate leading-tight">أستوديو الوايت بورد برو</h1>
-            <span id="draftStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600/60 text-slate-300 shrink-0">مسودة جاهزة</span>
-          </div>
-          <p class="text-[10px] text-slate-400 hidden sm:block">نسخة التليفون • سبورات مخصصة لكل جزء • أيدي PNG حقيقية • خطوط أمان</p>
-        </div>
+<body>
+<div class="app">
+  <header class="box">
+    <div class="brow">
+      <div class="brand">
+        <div class="bico">✏️</div>
+        <h1>أستوديو الوايت بورد برو</h1>
       </div>
-
-      <!-- Ratio + Quality + Safe Zones + Export -->
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <div class="flex bg-studio-card p-0.5 rounded-lg border border-studio-border text-[11px] font-bold">
-          <button id="btn-ratio-9-16" onclick="setAspectRatio('9:16')" class="px-2.5 py-1 rounded-md bg-studio-primary text-white transition">9:16 ريلز</button>
-          <button id="btn-ratio-16-9" onclick="setAspectRatio('16:9')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">16:9 يوتيوب</button>
-        </div>
-
-        <select id="quality-select" onchange="setQuality(this.value)" class="bg-studio-card border border-studio-border rounded-lg px-2 py-1 text-[11px] font-bold text-amber-300 focus:outline-none">
-          <option value="480p">480p سريع</option>
-          <option value="720p" selected>720p HD</option>
-          <option value="1080p">1080p FHD</option>
-        </select>
-
-        <button id="btn-header-safe" onclick="toggleSafeZones()" class="px-2 py-1 rounded-lg bg-studio-card border border-studio-border text-slate-300 text-[11px] font-bold transition flex items-center gap-1">
-          <span>🛡️</span>
-          <span class="hidden sm:inline">خطوط الأمان</span>
-        </button>
-
-        <button onclick="startVideoExport()" class="px-3 py-1.5 rounded-lg bg-gradient-to-l from-blue-600 to-emerald-600 hover:brightness-110 active:scale-95 text-white text-[11px] font-extrabold shadow flex items-center gap-1">
-          <span>🎬</span>
-          <span>تصدير الفيديو</span>
-        </button>
+      <span id="draftChip" class="chip">مسودة جديدة</span>
+    </div>
+    <div class="tctrl">
+      <div class="seg">
+        <button type="button" id="r916" class="on">9:16 ريلز</button>
+        <button type="button" id="r169">16:9 يوتيوب</button>
       </div>
+      <select id="qSel">
+        <option value="480">480p سريع</option>
+        <option value="720" selected>720p HD</option>
+        <option value="1080">1080p FHD</option>
+      </select>
+      <button type="button" id="topSafe" class="sm" title="خطوط الأمان">🛡️</button>
+      <button type="button" id="expBtn" class="ok expb">🎬 تصدير الفيديو</button>
     </div>
   </header>
 
-  <!-- ==================== NON-DESTRUCTIVE DRAFT RESTORE BANNER ==================== -->
-  <div id="draftRestoreBanner" class="hidden bg-indigo-950/95 border-b border-indigo-500/40 px-3 py-2">
-    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 text-indigo-100 font-bold">
-        <span>💾</span>
-        <span id="draftBannerText">توجد مسودة محفوظة سابقاً</span>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="restoreDraftFromIDB(true)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition">استعادة</button>
-        <button onclick="dismissDraftBannerOnly()" class="px-3 py-1 rounded-lg bg-studio-card hover:bg-studio-border border border-studio-border text-slate-200 font-bold transition">تجاهل</button>
-      </div>
+  <div id="draftBanner" class="banner">
+    <p>💾 توجد مسودة محفوظة على جهازك — عايز تسترجعها؟</p>
+    <div class="grp">
+      <button type="button" id="restoreBtn" class="pr sm">استرجاع</button>
+      <button type="button" id="discardBtn" class="er sm">بدء جديد</button>
     </div>
   </div>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <div class="flex-1 w-full max-w-[1480px] mx-auto flex flex-col lg:flex-row gap-3 p-2.5 sm:p-3">
-
-    <!-- ========== TABBED CONTROL PANEL (6 TABS) ========== -->
-    <aside class="order-2 lg:order-1 w-full lg:w-[440px] lg:shrink-0 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden lg:max-h-[calc(100vh-80px)]">
-
-      <!-- Scrollable Mobile-Friendly 6-Tab Bar -->
-      <nav class="flex overflow-x-auto no-scrollbar gap-1 p-2 bg-studio-bg/70 border-b border-studio-border shrink-0">
-        <button id="tab-btn-scenes" onclick="switchTab('scenes')" class="tab-btn tab-active shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 transition flex items-center gap-1">
-          <span>🖼️</span><span>المشاهد</span>
-        </button>
-        <button id="tab-btn-board" onclick="switchTab('board')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
-          <span>📋</span><span>السبورة</span>
-        </button>
-        <button id="tab-btn-hands" onclick="switchTab('hands')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
-          <span>✋</span><span>الأيدي</span>
-        </button>
-        <button id="tab-btn-caption" onclick="switchTab('caption')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
-          <span>💬</span><span>الكابشن</span>
-        </button>
-        <button id="tab-btn-audio" onclick="switchTab('audio')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
-          <span>🏷️</span><span>اللوجو والصوت</span>
-        </button>
-        <button id="tab-btn-presets" onclick="switchTab('presets')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
-          <span>💾</span><span>القوالب والمسودة</span>
-        </button>
-      </nav>
-
-      <!-- Tab Body -->
-      <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-3">
-
-        <!-- ==================== TAB 1: المشاهد (Mixed Boards!) ==================== -->
-        <div id="tab-panel-scenes" class="tab-panel space-y-3">
-          <!-- Upload Toolbar -->
-          <div class="grid grid-cols-2 gap-2">
-            <label for="images-input" class="border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-2.5 text-center bg-studio-card/70 cursor-pointer transition">
-              <input id="images-input" type="file" accept="image/*" multiple class="hidden" onchange="handleImagesUpload(event)" />
-              <div class="text-xs font-extrabold text-emerald-300">+ رفع صور المشاهد</div>
-              <div id="scenes-count-badge" class="text-[10px] text-slate-400 mt-0.5">0 صور</div>
-            </label>
-
-            <label for="audio-input-quick" class="border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-2.5 text-center bg-studio-card/70 cursor-pointer transition">
-              <input id="audio-input-quick" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
-              <div class="text-xs font-extrabold text-blue-300 truncate">🎙️ صوت التعليق</div>
-              <div id="audio-duration-quick" class="text-[10px] text-slate-400 mt-0.5 truncate">MP3 / WAV</div>
-            </label>
-          </div>
-
-          <!-- Quick Mixed-Boards Toolbar -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-2.5 space-y-2">
-            <div class="flex flex-wrap gap-1.5">
-              <button onclick="loadDemoProject()" class="flex-1 min-w-[160px] py-2 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-[11px] font-extrabold transition active:scale-95">
-                ⚡ تجربة مثال جاهز (سبورات مختلطة)
-              </button>
-              <button onclick="distributeTimingsAuto()" class="py-2 px-2.5 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
-                ⏱️ توزيع الوقت تلقائياً
-              </button>
-            </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button onclick="setAllScenesSameBoard(false)" class="py-1.5 px-2 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
-                📄 كل مشهد في سبورة
-              </button>
-              <button onclick="setAllScenesSameBoard(true)" class="py-1.5 px-2 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
-                🔗 دمج الكل في سبورة
-              </button>
-            </div>
-          </div>
-
-          <!-- Collapsible Script / SRT Paste Box -->
-          <details class="bg-studio-card border border-studio-border rounded-xl overflow-hidden">
-            <summary class="px-3 py-2 text-xs font-extrabold text-white cursor-pointer flex items-center justify-between select-none">
-              <span>📝 لصق أو رفع السكريبت (SRT / نص)</span>
-              <span id="captions-count-badge" class="text-[10px] font-bold text-amber-300">0 كابشن</span>
-            </summary>
-            <div class="px-3 pb-3 pt-1 space-y-2 border-t border-studio-border/60">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] text-slate-400">يدعم SRT أو 00:00 - 00:03 | نص</span>
-                <label for="srt-input" class="text-[11px] font-bold text-blue-400 hover:text-blue-300 cursor-pointer">
-                  📄 رفع ملف SRT
-                  <input id="srt-input" type="file" accept=".srt,.txt" class="hidden" onchange="handleSrtUpload(event)" />
-                </label>
-              </div>
-              <textarea id="script-textarea" rows="4" oninput="onScriptEdited()" placeholder="00:00 - 00:03 | مقدمة الدرس&#10;00:03 - 00:06 | المرحلة الأولى..." class="w-full bg-studio-bg border border-studio-border rounded-xl p-2 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-studio-primary"></textarea>
-              <button onclick="applyScriptAndParse(true)" class="w-full py-1.5 rounded-lg bg-studio-primary hover:bg-blue-500 text-white text-[11px] font-extrabold">
-                مزامنة وتطبيق السكريبت والكابشن
-              </button>
-            </div>
-          </details>
-
-          <!-- Grouped Boards & Scenes List -->
-          <div id="scenes-list" class="space-y-3"></div>
-        </div>
-
-        <!-- ==================== TAB 2: السبورة ==================== -->
-        <div id="tab-panel-board" class="tab-panel hidden space-y-3">
-          <!-- Grouping Mode -->
-          <div class="bg-studio-card border border-blue-500/40 rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-extrabold text-blue-300">🧩 نظام تقسيم السبورات</h2>
-            <select id="opt-grouping-mode" onchange="onSettingChange(); renderScenesList();" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2.5 py-2 text-xs font-bold text-white">
-              <option value="custom" selected>مخصص لكل جزء من السكريبت (الأفضل)</option>
-              <option value="global">تطبيق عام على الفيديو كله</option>
-            </select>
-            <p class="text-[10px] text-slate-400 leading-relaxed">
-              في الوضع <b>المخصص</b>، يمكنك جعل مشهد 1 في سبورة لوحده، ودمج المشاهد 2–4 كسلسلة بأسهم في سبورة 2، ثم العودة لسبورة مستقلة في مشهد 5!
-            </p>
-
-            <div id="global-override-controls" class="hidden grid grid-cols-2 gap-2 pt-2 border-t border-studio-border/60">
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">التخطيط العام</label>
-                <select id="opt-global-layout" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="single">صورة واحدة</option>
-                  <option value="chain" selected>خطوات متتالية</option>
-                  <option value="circle">دائرة خطوات</option>
-                  <option value="grid">شبكة منظمة</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">عدد الصور بالسبورة</label>
-                <select id="opt-max-per-board" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3" selected>3</option>
-                  <option value="4">4</option>
-                  <option value="6">6</option>
-                  <option value="0">الكل في سبورة</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Global Numbering & Arrows Style -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-extrabold text-emerald-300">🔢 شكل الترقيم والأسهم</h2>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">شكل الرقم</label>
-                <select id="opt-badge-style" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="circle" selected>دائرة</option>
-                  <option value="pill">كبسولة (Pill)</option>
-                  <option value="badge">مربع مدوّر</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">لون الرقم والسهم</label>
-                <div class="flex items-center gap-2">
-                  <input id="opt-badge-color" type="color" value="#2563eb" oninput="onSettingChange()" class="color-input" title="لون الرقم" />
-                  <input id="opt-arrow-color" type="color" value="#334155" oninput="onSettingChange()" class="color-input" title="لون السهم" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Backgrounds -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-extrabold text-white">🎨 خلفية السبورة</h2>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
-              <button data-bg="white" onclick="setBgMode('white', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-white border border-slate-400 shrink-0"></span>أبيض نقي
-              </button>
-              <button data-bg="paper" onclick="setBgMode('paper', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-[#FAF6EE] border border-amber-300 shrink-0"></span>ورق دافئ
-              </button>
-              <button data-bg="paper_lined" onclick="setBgMode('paper_lined', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-[#fcf9f2] border border-blue-300 shrink-0"></span>دفتر مسطّر
-              </button>
-              <button data-bg="paper_grid" onclick="setBgMode('paper_grid', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-[#f8fafc] border border-slate-400 shrink-0"></span>ورق نقطي
-              </button>
-              <button data-bg="dark" onclick="setBgMode('dark', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-[#1E242B] border border-slate-500 shrink-0"></span>سبورة داكنة
-              </button>
-              <button data-bg="green" onclick="setBgMode('green', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
-                <span class="w-4 h-4 rounded-full bg-[#00b140] border border-emerald-300 shrink-0"></span>كروما خضراء
-              </button>
-            </div>
-            <p class="text-[10px] text-slate-400">الكروما الخضراء <span class="font-mono text-emerald-300">#00b140</span> مسطحة ونقية 100% بدون أي نويز للتفريغ السريع.</p>
-          </div>
-
-          <!-- Drawing, Transition & Smart Camera -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-extrabold text-white">🎬 الرسم والحركة والانتقال</h2>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">سرعة الرسم</label>
-                <select id="opt-draw-speed" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="0.78">مع الكلام (sync)</option>
-                  <option value="0.50">سريعة (50%)</option>
-                  <option value="0.70" selected>متوسطة (70%)</option>
-                  <option value="0.88">بطيئة (88%)</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">وضع التلوين</label>
-                <select id="opt-color-mode" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="after_lines" selected>بعد الخطوط</option>
-                  <option value="after_each">مع الرسم</option>
-                  <option value="sketch_only">اسكتش فقط</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">الاتجاه</label>
-                <select id="opt-direction" onchange="onDirectionChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="rtl" selected>يمين لشمال (عربي)</option>
-                  <option value="ltr">شمال ليمين (إنجليزي)</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">الانتقال الافتراضي</label>
-                <select id="opt-transition" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="eraser" selected>الإيد تمسح بالأستيكة</option>
-                  <option value="fade">تلاشي ناعم</option>
-                  <option value="slide">سحب للجنب</option>
-                  <option value="wipe">مسح اللوحة</option>
-                  <option value="zoom_out">تكبير واختفاء</option>
-                  <option value="cut">قطع مباشر</option>
-                </select>
-              </div>
-            </div>
-            <label class="flex items-center justify-between bg-studio-bg/60 p-2 rounded-lg border border-studio-border cursor-pointer">
-              <span class="text-xs font-bold text-slate-200">الكاميرا الذكية (مغلقة افتراضياً للثبات التام)</span>
-              <input id="opt-smart-camera" type="checkbox" onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-            </label>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[10px]">
-                <span class="text-slate-400 font-bold">قرب الكاميرا</span>
-                <span id="val-camera-zoom" class="text-blue-400 font-bold">1.08x</span>
-              </div>
-              <input id="opt-camera-zoom" type="range" min="105" max="125" value="108" oninput="onSettingChange()" class="w-full" />
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== TAB 3: الأيدي ==================== -->
-        <div id="tab-panel-hands" class="tab-panel hidden space-y-3">
-          <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-2.5 text-[11px] text-blue-200 leading-relaxed">
-            ارفع صور أيدي PNG حقيقية من المعرض. التطبيق لا يرسم أي أيدي كرتونية مزيفة بالكود — ويزيل الخلفية البيضاء تلقائياً ويحفظها في <span class="font-mono">IndexedDB</span>.
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <label for="upload-draw-hand" class="py-2.5 px-2 rounded-xl bg-studio-primary hover:bg-blue-500 text-white text-xs font-extrabold text-center cursor-pointer transition">
-              <input id="upload-draw-hand" type="file" accept="image/*" multiple class="hidden" onchange="handleHandUpload(event, 'draw')" />
-              + إضافة يد رسم
-            </label>
-            <label for="upload-eraser-hand" class="py-2.5 px-2 rounded-xl bg-studio-card border border-amber-500/50 text-amber-300 text-xs font-extrabold text-center cursor-pointer transition">
-              <input id="upload-eraser-hand" type="file" accept="image/*" class="hidden" onchange="handleHandUpload(event, 'eraser')" />
-              + إضافة يد أستيكة
-            </label>
-          </div>
-
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label class="flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
-                <input id="opt-show-hand" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-                <span>إظهار اليد</span>
-              </label>
-              <label class="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer">
-                <input id="opt-hand-shadow" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-                <span>ظل ناعم</span>
-              </label>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-300 font-bold">حجم اليد</span>
-                <span id="val-hand-scale" class="text-blue-400 font-bold">100%</span>
-              </div>
-              <input id="opt-hand-scale" type="range" min="50" max="160" value="100" oninput="onSettingChange()" class="w-full" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-300 font-bold">حساسية إزالة الخلفية البيضاء</span>
-                <span id="val-bg-thresh" class="text-blue-400 font-bold">28</span>
-              </div>
-              <input id="opt-bg-thresh" type="range" min="10" max="65" value="28" oninput="document.getElementById('val-bg-thresh').textContent=this.value" class="w-full" />
-            </div>
-          </div>
-
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2">
-            <h3 class="text-xs font-extrabold text-slate-200">الأيدي المحفوظة</h3>
-            <div id="hands-grid" class="grid grid-cols-3 gap-2">
-              <div class="col-span-3 text-center py-4 text-xs text-slate-400">لم يتم رفع أي يد بعد.</div>
-            </div>
-          </div>
-
-          <div id="calibrator-box" class="hidden bg-studio-card border border-blue-500/40 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold text-white">🎯 المس سن القلم لضبط النقطة</h3>
-              <span id="tip-coords-badge" class="text-[10px] font-mono text-blue-300" dir="ltr">0%, 0%</span>
-            </div>
-            <div onclick="handleTipCalibrate(event)" class="relative w-full max-w-[240px] aspect-square mx-auto rounded-xl overflow-hidden checker-bg border border-studio-border cursor-crosshair">
-              <img id="calibrator-img" class="w-full h-full object-contain pointer-events-none select-none" />
-              <div id="calibrator-crosshair" class="absolute w-6 h-6 -ml-3 -mt-3 pointer-events-none flex items-center justify-center">
-                <span class="w-5 h-5 rounded-full border-2 border-red-500 bg-red-500/25"></span>
-                <span class="absolute w-1.5 h-1.5 rounded-full bg-red-500"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== TAB 4: الكابشن ==================== -->
-        <div id="tab-panel-caption" class="tab-panel hidden space-y-3">
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-extrabold text-white">💬 إعدادات الكابشن العربي</h2>
-              <label class="flex items-center gap-1.5 text-xs font-bold text-slate-200 cursor-pointer">
-                <input id="opt-caption-enabled" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-                <span>تفعيل</span>
-              </label>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">الخط</label>
-                <select id="opt-caption-font" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="Tajawal" selected>Tajawal</option>
-                  <option value="Cairo">Cairo</option>
-                  <option value="IBM Plex Sans Arabic">IBM Plex Arabic</option>
-                  <option value="system-ui">خط النظام</option>
-                </select>
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-slate-400 font-bold">طريقة الظهور</label>
-                <select id="opt-caption-mode" onchange="applyScriptAndParse(true)" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                  <option value="chunks" selected>جمل قصيرة للريلز</option>
-                  <option value="word_by_word">كلمة بكلمة</option>
-                  <option value="full">الجملة كاملة</option>
-                </select>
-              </div>
-            </div>
-            <div class="space-y-1">
-              <label class="text-[10px] text-slate-400 font-bold">مكان الكابشن</label>
-              <select id="opt-caption-pos" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
-                <option value="bottom" selected>أسفل الشاشة</option>
-                <option value="lower_third">أسفل المنتصف</option>
-                <option value="center">في المنتصف</option>
-              </select>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-300 font-bold">حجم الخط</span>
-                <span id="val-caption-size" class="text-blue-400 font-bold">100%</span>
-              </div>
-              <input id="opt-caption-size" type="range" min="70" max="150" value="100" oninput="onSettingChange()" class="w-full" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center justify-between bg-studio-bg px-2.5 py-2 rounded-lg border border-studio-border text-xs font-bold">
-                <span>لون النص</span>
-                <input id="opt-caption-color" type="color" value="#F5C542" oninput="onSettingChange()" class="color-input !w-7 !h-7" />
-              </label>
-              <label class="flex items-center justify-between bg-studio-bg px-2.5 py-2 rounded-lg border border-studio-border text-xs font-bold">
-                <span>لون الخلفية</span>
-                <input id="opt-caption-bg" type="color" value="#111827" oninput="onSettingChange()" class="color-input !w-7 !h-7" />
-              </label>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-300 font-bold">شفافية الخلفية</span>
-                <span id="val-caption-opacity" class="text-blue-400 font-bold">85%</span>
-              </div>
-              <input id="opt-caption-opacity" type="range" min="0" max="100" value="85" oninput="onSettingChange()" class="w-full" />
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== TAB 5: اللوجو والصوت ==================== -->
-        <div id="tab-panel-audio" class="tab-panel hidden space-y-3">
-          <!-- Voiceover Only (NO BGM!) -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-extrabold text-white">🎙️ الصوت الأساسي (Voiceover)</h2>
-              <button id="btn-clear-audio" onclick="clearAudio()" class="hidden text-[11px] text-red-400 font-bold">حذف</button>
-            </div>
-            <label for="audio-input-tab" class="block border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-3 text-center bg-studio-bg/50 cursor-pointer transition">
-              <input id="audio-input-tab" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
-              <p id="audio-status" class="text-xs font-bold text-blue-300 truncate">اضغط لرفع MP3 / WAV / M4A</p>
-              <p id="audio-duration-label" class="text-[10px] text-slate-400 mt-0.5">بدون تراك موسيقى خلفية — أضف مؤثراتك بحرية في المونتاج</p>
-            </label>
-            <div class="space-y-1 pt-1">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-300 font-bold">ضبط التزامن (Sync Offset)</span>
-                <span id="val-sync-offset" class="text-amber-300 font-mono font-bold" dir="ltr">0 ms</span>
-              </div>
-              <input id="opt-sync-offset" type="range" min="-1000" max="1000" step="50" value="0" oninput="onSettingChange()" class="w-full" dir="ltr" />
-            </div>
-            <div class="pt-2 border-t border-studio-border/60 space-y-2">
-              <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-xs font-bold text-slate-200">مؤثر صوت القلم أثناء الرسم</span>
-                <input id="opt-pen-sfx" type="checkbox" onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-              </label>
-              <div class="space-y-1">
-                <div class="flex justify-between text-[10px]">
-                  <span class="text-slate-400 font-bold">مستوى صوت القلم</span>
-                  <span id="val-pen-sfx-vol" class="text-blue-400 font-bold">30%</span>
-                </div>
-                <input id="opt-pen-sfx-vol" type="range" min="5" max="100" value="30" oninput="onSettingChange()" class="w-full" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Channel Logo Watermark -->
-          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-extrabold text-white">🏷️ لوجو القناة (Watermark)</h2>
-              <label class="flex items-center gap-1 text-[11px] font-bold text-slate-300 cursor-pointer">
-                <input id="opt-show-logo" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
-                <span>إظهار</span>
-              </label>
-            </div>
-            <div class="flex gap-1.5">
-              <label for="logo-input" class="flex-1 py-2 px-3 rounded-xl bg-studio-bg border border-studio-border text-center text-xs font-bold text-slate-200 cursor-pointer hover:border-studio-primary truncate">
-                <input id="logo-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
-                <span id="logo-status">رفع لوجو PNG شفاف</span>
-              </label>
-              <button id="btn-clear-logo" onclick="clearLogo()" class="hidden px-2.5 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">حذف</button>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <select id="opt-logo-pos" onchange="onSettingChange()" class="bg-studio-bg border border-studio-border rounded-lg px-1.5 py-1.5 text-[10px] font-bold text-white">
-                <option value="top-right">أعلى يمين</option>
-                <option value="top-left">أعلى يسار</option>
-                <option value="bottom-right">أسفل يمين</option>
-                <option value="bottom-left">أسفل يسار</option>
-              </select>
-              <div class="flex flex-col justify-center">
-                <span class="text-[9px] text-slate-400">شفافية <b id="val-logo-opacity">85%</b></span>
-                <input id="opt-logo-opacity" type="range" min="15" max="100" value="85" oninput="onSettingChange()" />
-              </div>
-              <div class="flex flex-col justify-center">
-                <span class="text-[9px] text-slate-400">حجم <b id="val-logo-size">13%</b></span>
-                <input id="opt-logo-size" type="range" min="6" max="24" value="13" oninput="onSettingChange()" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== TAB 6: القوالب والمسودة ==================== -->
-        <div id="tab-panel-presets" class="tab-panel hidden space-y-3">
-          <!-- Draft Manager -->
-          <div class="bg-studio-card border border-indigo-500/45 rounded-xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-extrabold text-indigo-300">💾 إدارة المسودة (Draft Manager)</h2>
-              <label class="flex items-center gap-1 text-[11px] font-bold text-slate-200 cursor-pointer">
-                <input id="opt-auto-save-draft" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-indigo-500 rounded" />
-                <span>تلقائي</span>
-              </label>
-            </div>
-            <div id="draftMetaInfo" class="text-[10px] text-slate-300 bg-studio-bg border border-studio-border rounded-lg p-2">لا توجد مسودة محفوظة حالياً.</div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button onclick="saveDraftNow(true)" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold">حفظ المسودة الآن</button>
-              <button onclick="restoreDraftFromIDB(true)" class="py-2 rounded-lg bg-studio-bg border border-studio-border text-slate-100 text-[11px] font-bold">استعادة المسودة</button>
-              <button onclick="exportDraftJSON()" class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-emerald-300">تصدير كملف JSON</button>
-              <label class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-blue-300 text-center cursor-pointer">
-                استيراد مسودة
-                <input type="file" accept=".json" class="hidden" onchange="importDraftJSON(event)" />
-              </label>
-            </div>
-            <button onclick="deleteDraftAndReset()" class="w-full py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-bold">
-              مسح المسودة وبدء مشروع جديد
-            </button>
-          </div>
-
-          <!-- Style Presets -->
-          <div class="bg-studio-card border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-extrabold text-emerald-300">✨ قوالب ستايل القناة (Presets)</h2>
-            <div class="flex gap-1.5">
-              <input id="preset-name-input" type="text" placeholder="اسم القالب..." class="flex-1 bg-studio-bg border border-studio-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500" />
-              <button onclick="saveNewPreset()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">حفظ</button>
-            </div>
-            <div id="presets-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll"></div>
-            <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-studio-border/60">
-              <button onclick="exportPresetsJSON()" class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-slate-200">تصدير القوالب</button>
-              <label class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-slate-200 text-center cursor-pointer">
-                استيراد القوالب
-                <input type="file" accept=".json" class="hidden" onchange="importPresetsJSON(event)" />
-              </label>
-            </div>
-          </div>
+  <section class="box">
+    <div class="stageOuter">
+      <div class="cbox">
+        <canvas id="stageCanvas" width="720" height="1280"></canvas>
+        <div id="safeOverlay" class="sz"></div>
+        <div id="emptyCta" class="empty">
+          <p>أضف صورك من «المشاهد» أو اضغط لتجربة المثال الجاهز (3 سبورات مختلطة)</p>
+          <button type="button" id="stageDemoBtn" class="pr sm">⚡ تجربة مثال جاهز</button>
         </div>
       </div>
-    </aside>
-
-    <!-- ========== LIVE PREVIEW STAGE ========== -->
-    <main class="order-1 lg:order-2 flex-1 flex flex-col gap-2.5 min-w-0">
-      <div class="relative flex-1 bg-studio-panel border border-studio-border rounded-2xl p-2.5 sm:p-4 flex items-center justify-center min-h-[38vh] lg:min-h-[calc(100vh-195px)] overflow-hidden">
-        <div id="stageWrapper" class="ratio-9-16 bg-white">
-          <canvas id="stage-canvas" width="720" height="1280" class="w-full h-full block"></canvas>
-          <!-- HTML/CSS ONLY Safe Zones Overlay (NEVER rendered to canvas or exported!) -->
-          <div id="safeZonesOverlay" class="hidden"></div>
-        </div>
-
-        <div class="absolute top-3 right-3 bg-studio-bg/85 backdrop-blur border border-studio-border px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-200 flex items-center gap-1.5 z-20">
-          <span class="w-2 h-2 rounded-full bg-studio-emerald"></span>
-          <span id="stage-indicator">جاهز للمعاينة</span>
-        </div>
+      <div id="stagePill" class="pill"><span class="dot"></span><span id="stagePillTxt">جاهز للمعاينة</span></div>
+    </div>
+    <div class="pbar">
+      <div class="tl">
+        <span id="tCur" class="tc">00:00</span>
+        <input type="range" id="scrub" min="0" max="10" step="0.02" value="0">
+        <span id="tTot" class="tc">00:00</span>
       </div>
-
-      <!-- Playback & Safe Zones Bar -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3 space-y-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="togglePlayback()" class="w-10 h-10 rounded-xl bg-studio-primary hover:bg-blue-500 active:scale-95 text-white flex items-center justify-center shrink-0 shadow text-base">
-            <span id="icon-play">▶</span>
-            <span id="icon-pause" class="hidden">❚❚</span>
-          </button>
-          <button onclick="restartPlayback()" class="w-9 h-10 rounded-xl bg-studio-card border border-studio-border hover:border-studio-primary text-slate-200 flex items-center justify-center shrink-0 text-sm">↺</button>
-
-          <div class="flex-1 flex flex-col gap-0.5 min-w-[120px]">
-            <input id="timeline-scrubber" type="range" min="0" max="15" step="0.02" value="0" oninput="handleScrub(this.value)" class="w-full" dir="ltr" />
-            <div class="flex justify-between text-[10px] font-mono text-slate-400" dir="ltr">
-              <span id="time-current">00:00</span>
-              <span id="time-total" class="text-blue-400 font-bold">00:00</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="btn-toggle-safe-zones" onclick="toggleSafeZones()" class="px-2.5 py-2 rounded-xl bg-studio-card border border-studio-border text-slate-300 text-[11px] font-extrabold transition">🛡️ الأمان</button>
-            <select id="opt-safe-platform" onchange="onSafePlatformChange(this.value)" class="bg-studio-card border border-studio-border rounded-xl px-2 py-2 text-[11px] font-bold text-slate-200">
-              <option value="shorts">Shorts</option>
-              <option value="reels">Reels</option>
-              <option value="tiktok">TikTok</option>
-              <option value="all" selected>الكل</option>
-            </select>
-          </div>
+      <div class="crow">
+        <div class="grp">
+          <button type="button" id="playBtn" class="pr playb">▶</button>
+          <button type="button" id="restartBtn" class="sm">↺</button>
         </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- ==================== EXPORT MODAL ==================== -->
-  <div id="export-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-studio-panel border border-studio-border rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 id="export-modal-title" class="text-base font-extrabold text-white">جاري تصدير الفيديو...</h3>
-        <span id="export-pct" class="font-mono text-sm font-bold text-blue-400">0%</span>
-      </div>
-      <div id="export-progress-wrap" class="space-y-2">
-        <div class="w-full h-3 bg-studio-bg rounded-full overflow-hidden border border-studio-border">
-          <div id="export-progress-bar" class="h-full bg-gradient-to-l from-blue-500 to-emerald-500 transition-all duration-150" style="width:0%"></div>
+        <div class="grp">
+          <button type="button" id="safeBtn" class="sm">🛡️ الأمان</button>
+          <select id="safePlat">
+            <option value="all">الكل</option>
+            <option value="shorts">Shorts</option>
+            <option value="reels">Reels</option>
+            <option value="tiktok">TikTok</option>
+          </select>
         </div>
-        <div class="flex justify-between text-[11px] text-slate-400">
-          <span id="export-scene-label">جاري تجهيز السبورات...</span>
-          <span id="export-elapsed" class="font-mono" dir="ltr">00:00</span>
-        </div>
-      </div>
-      <video id="export-preview-video" controls playsinline class="hidden w-full max-h-[50vh] rounded-xl bg-black border border-studio-border"></video>
-      <div class="flex items-center justify-end gap-2">
-        <button id="btn-cancel-export" onclick="cancelExport()" class="px-4 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">إلغاء</button>
-        <a id="btn-download-video" href="#" download="whiteboard-video.mp4" class="hidden px-4 py-2 rounded-xl bg-studio-emerald text-white text-xs font-extrabold">⬇️ تحميل الفيديو</a>
-        <button id="btn-close-export" onclick="closeExportModal()" class="hidden px-4 py-2 rounded-xl bg-studio-card border border-studio-border text-slate-200 text-xs font-bold">إغلاق</button>
       </div>
     </div>
+  </section>
+
+  <nav class="tabs">
+    <button type="button" class="tab on" data-tab="scenes">🖼️ المشاهد</button>
+    <button type="button" class="tab" data-tab="board">📋 السبورة</button>
+    <button type="button" class="tab" data-tab="hands">✋ الأيدي</button>
+    <button type="button" class="tab" data-tab="audio">🎙️ الصوت</button>
+    <button type="button" class="tab" data-tab="captions">💬 الكابشن</button>
+    <button type="button" class="tab" data-tab="presets">💾 القوالب</button>
+  </nav>
+
+  <section id="tab-scenes" class="panel on">
+    <div class="box">
+      <h2><span>المشاهد والسبورات المختلطة</span><span id="scenesCnt" class="chip">0 مشهد</span></h2>
+      <p class="hint">حدد أي جزء من السكريبت يكون سلسلة بأسهم على نفس الورقة بزر <strong>«على نفس السبورة»</strong>، وباقي المشاهد سبورات مستقلة أو ظهور مباشر بدون رسم.</p>
+      <div class="strip">
+        <button type="button" id="addImgsBtn" class="pr">➕ إضافة صور</button>
+        <button type="button" id="demoBtn" class="wn">⚡ تجربة 3 سبورات مختلطة</button>
+        <button type="button" id="splitAllBtn" class="sm">كل مشهد في سبورة</button>
+        <button type="button" id="mergeAllBtn" class="sm">دمج الكل في سبورة</button>
+        <button type="button" id="fitAudioBtn" class="sm">توزيع على الصوت</button>
+      </div>
+      <input type="file" id="sceneFiles" class="hid" accept="image/*" multiple>
+    </div>
+    <div id="scenesBox"></div>
+  </section>
+
+  <section id="tab-board" class="panel">
+    <div class="box">
+      <h2>🎨 خلفية السبورة</h2>
+      <div class="tgrid" id="themeGrid">
+        <button type="button" class="tbtn on" data-theme="white"><span class="sw" style="background:#fff"></span>أبيض نقي</button>
+        <button type="button" class="tbtn" data-theme="warm"><span class="sw" style="background:#f6efe2"></span>ورق دافئ</button>
+        <button type="button" class="tbtn" data-theme="lined"><span class="sw" style="background:repeating-linear-gradient(180deg,#fdfcf7 0 6px,#c7d7f0 6px 7px)"></span>دفتر مسطّر</button>
+        <button type="button" class="tbtn" data-theme="dotted"><span class="sw" style="background-color:#faf9f5;background-image:radial-gradient(#94a3b8 1px,transparent 1px);background-size:6px 6px"></span>ورق نقطي</button>
+        <button type="button" class="tbtn" data-theme="dark"><span class="sw" style="background:#111827"></span>سبورة داكنة</button>
+        <button type="button" class="tbtn" data-theme="chroma"><span class="sw" style="background:#00ff00"></span>كروما خضراء</button>
+      </div>
+      <p class="hint">الكروما الخضراء لون أخضر نقي مسطّح (<strong>#00FF00</strong>) لتفريغ سهل في CapCut أو Premiere.</p>
+    </div>
+    <div class="box">
+      <h2>✒️ محرك الرسم والنعومة</h2>
+      <div class="grid2">
+        <div class="fld"><label>طريقة الرسم</label><select id="drawStyle"><option value="sketch_then_color">خطوط ثم تلوين تدريجي</option><option value="sketch_only">خطوط حبر فقط</option><option value="smooth_wipe">كشف ناعم باليد</option></select></div>
+        <div class="fld"><label>سمك الخط <span id="strokeWVal">2.2</span></label><input type="range" id="strokeW" min="1.2" max="4.5" step="0.1" value="2.2"></div>
+        <div class="fld"><label>تفاصيل الرسم <span id="edgeTVal">42</span></label><input type="range" id="edgeT" min="15" max="90" step="1" value="42"></div>
+        <div class="fld"><label>نسبة وقت الرسم <span id="drawRVal">65%</span></label><input type="range" id="drawR" min="35" max="90" step="5" value="65"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="smartCam"><span>تفعيل الكاميرا الذكية (مغلقة افتراضياً لتثبيت السبورة 100%)</span></label>
+    </div>
+    <div class="box">
+      <h2>🔢 شكل الترقيم والأسهم</h2>
+      <div class="grid2">
+        <div class="fld"><label>شكل الرقم</label><select id="badgeShape"><option value="circle">دائرة</option><option value="square">مربع ناعم</option><option value="pill">شريط</option></select></div>
+        <div class="fld"><label>مكان الرقم</label><select id="badgePos"><option value="top">فوق الخطوة</option><option value="corner">ركن الصورة</option></select></div>
+        <div class="fld"><label>لون الترقيم</label><input type="color" id="badgeColor" value="#2563eb"></div>
+        <div class="fld"><label>لون الأسهم</label><input type="color" id="arrowColor" value="#ef4444"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-hands" class="panel">
+    <div class="box">
+      <h2>✋ مكتبة الأيدي الحقيقية (PNG)</h2>
+      <p class="hint">ارفع صور الأيدي من معرض تليفونك مرة واحدة على نفس الرابط — التطبيق يفرّغ الخلفية البيضاء ويسمحلك تلمس سن القلم بإصبعك لتحديد مكانه، ويحفظها بشكل دائم.</p>
+      <div class="strip">
+        <button type="button" id="addDrawHand" class="pr">➕ إضافة يد رسم</button>
+        <button type="button" id="addEraseHand" class="sm">➕ إضافة يد أستيكة</button>
+      </div>
+      <input type="file" id="handFile" class="hid" accept="image/*">
+      <div class="grid2">
+        <div class="fld"><label>حجم اليد <span id="handScaleVal">100%</span></label><input type="range" id="handScale" min="45" max="180" step="5" value="100"></div>
+        <div class="fld"><label>إظهار اليد</label><select id="handVis"><option value="auto">حقيقية أو قلم افتراضي</option><option value="uploaded_only">المرفوعة فقط</option><option value="none">إخفاء اليد</option></select></div>
+      </div>
+      <h3>الأيدي المحفوظة</h3>
+      <div id="handsBox" class="hlist"></div>
+    </div>
+  </section>
+
+  <section id="tab-audio" class="panel">
+    <div class="box">
+      <h2>🎙️ الصوت الأساسي (Voiceover فقط)</h2>
+      <p class="hint">بدون تراك موسيقى خلفية بناءً على طلبك — عشان تضيف مؤثراتك الصوتية أو الموسيقى لاحقاً في برنامج المونتاج.</p>
+      <div class="strip">
+        <button type="button" id="upAudio" class="pr">📂 رفع ملف صوتي</button>
+        <button type="button" id="syncAudio" class="sm" disabled>⏱️ توزيع المشاهد</button>
+        <button type="button" id="delAudio" class="er sm" disabled>🗑️ حذف</button>
+      </div>
+      <input type="file" id="audioFile" class="hid" accept="audio/*">
+      <div id="audioInfo" class="info">لا يوجد ملف صوتي مرفوع حالياً</div>
+    </div>
+    <div class="box">
+      <h2>✏️ صوت القلم الاختياري</h2>
+      <label class="chk"><input type="checkbox" id="penSfx"><span>تفعيل صوت خربشة القلم أثناء الرسم (يُكتم تلقائياً في الظهور المباشر)</span></label>
+      <div class="fld"><label>مستوى الصوت <span id="penVolVal">12%</span></label><input type="range" id="penVol" min="0" max="40" step="1" value="12"></div>
+    </div>
+  </section>
+
+  <section id="tab-captions" class="panel">
+    <div class="box">
+      <h2>💬 الكابشن والخطوط العربية</h2>
+      <label class="chk"><input type="checkbox" id="capOn" checked><span>إظهار الكابشن داخل الفيديو</span></label>
+      <div class="grid2">
+        <div class="fld"><label>الخط العربي</label><select id="capFont"><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Noto Kufi Arabic">Noto Kufi Arabic</option><option value="Amiri">Amiri</option><option value="system-ui">خط الجهاز</option></select></div>
+        <div class="fld"><label>حجم الخط <span id="capSizeVal">34px</span></label><input type="range" id="capSize" min="18" max="62" step="1" value="34"></div>
+        <div class="fld"><label>البُعد من الأسفل <span id="capYVal">14%</span></label><input type="range" id="capY" min="5" max="38" step="1" value="14"></div>
+        <div class="fld"><label>لون النص</label><input type="color" id="capColor" value="#ffffff"></div>
+        <div class="fld"><label>لون الخلفية</label><input type="color" id="capBg" value="#0f172a"></div>
+        <div class="fld"><label>شفافية الخلفية <span id="capBgAVal">82%</span></label><input type="range" id="capBgA" min="0" max="100" step="2" value="82"></div>
+      </div>
+      <div class="strip" style="margin-top:8px">
+        <button type="button" id="upFont" class="sm">🔤 رفع خط مخصص (.ttf/.otf)</button>
+        <button type="button" id="delFont" class="er sm" style="display:none">حذف الخط</button>
+      </div>
+      <input type="file" id="fontFile" class="hid" accept=".ttf,.otf,.woff,.woff2">
+      <div id="fontInfo" class="hint"></div>
+    </div>
+    <div class="box">
+      <h2>📄 استيراد توقيتات وكابشن (SRT)</h2>
+      <div class="strip"><button type="button" id="upSrt" class="sm">📂 رفع ملف SRT</button></div>
+      <input type="file" id="srtFile" class="hid" accept=".srt,.txt">
+      <textarea id="srtText" rows="3" placeholder="00:00 - 00:04 | بداية الحكاية&#10;00:04 - 00:08 | الخطوة الأولى"></textarea>
+      <div class="strip" style="margin-top:7px"><button type="button" id="applySrt" class="pr sm">تطبيق على المشاهد</button></div>
+    </div>
+    <div class="box">
+      <h2>🏷️ لوجو القناة</h2>
+      <label class="chk"><input type="checkbox" id="logoOn" checked><span>إظهار اللوجو في الفيديو</span></label>
+      <div class="strip">
+        <button type="button" id="upLogo" class="sm">➕ رفع لوجو PNG</button>
+        <button type="button" id="delLogo" class="er sm" style="display:none">حذف</button>
+        <img id="logoPrev" class="lprev" alt="لوجو" style="display:none">
+      </div>
+      <input type="file" id="logoFile" class="hid" accept="image/*">
+      <div class="grid2">
+        <div class="fld"><label>المكان</label><select id="logoPos"><option value="top-left">أعلى اليسار</option><option value="top-right">أعلى اليمين</option><option value="bottom-left">أسفل اليسار</option><option value="bottom-right">أسفل اليمين</option></select></div>
+        <div class="fld"><label>الحجم <span id="logoSizeVal">12%</span></label><input type="range" id="logoSize" min="6" max="26" step="1" value="12"></div>
+        <div class="fld"><label>الشفافية <span id="logoAlphaVal">85%</span></label><input type="range" id="logoAlpha" min="20" max="100" step="5" value="85"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-presets" class="panel">
+    <div class="box">
+      <h2>⭐ قوالب الإعدادات (Presets)</h2>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input type="text" id="presetName" placeholder="اسم القالب (ستايل القناة)">
+        <button type="button" id="savePreset" class="pr sm" style="white-space:nowrap">حفظ</button>
+      </div>
+      <div id="presetsBox"></div>
+    </div>
+    <div class="box">
+      <h2>💾 إدارة المسودة والنسخ الاحتياطي</h2>
+      <div class="strip">
+        <button type="button" id="saveDraftBtn" class="pr sm">💾 حفظ الآن</button>
+        <button type="button" id="loadDraftBtn" class="sm">🔄 استرجاع المسودة</button>
+        <button type="button" id="expProjBtn" class="sm">⬇️ تصدير JSON</button>
+        <button type="button" id="impProjBtn" class="sm">⬆️ استيراد JSON</button>
+        <button type="button" id="clearDraftBtn" class="er sm">🗑️ مسح</button>
+      </div>
+      <input type="file" id="impProjFile" class="hid" accept=".json,application/json">
+    </div>
+  </section>
+</div>
+
+<div id="handModal" class="mbd">
+  <div class="mdl">
+    <h2 id="handModalTitle">ضبط صورة اليد</h2>
+    <p class="hint">المس مكان <strong>سن القلم</strong> بإصبعك داخل الصورة وعدّل حساسية التفريغ لو لزم.</p>
+    <div class="fld"><label>الاسم</label><input type="text" id="handName"></div>
+    <div class="calbox checker"><canvas id="handCalib" width="300" height="300"></canvas></div>
+    <div class="fld"><label>حساسية تفريغ الخلفية <span id="handTolVal">28</span></label><input type="range" id="handTol" min="0" max="95" step="1" value="28"></div>
+    <label class="chk"><input type="checkbox" id="handKeepA"><span>إبقاء الشفافية الأصلية بدون تفريغ</span></label>
+    <div class="strip" style="justify-content:flex-end;margin-top:8px">
+      <button type="button" id="cancelHand" class="sm">إلغاء</button>
+      <button type="button" id="saveHand" class="ok sm">حفظ اليد</button>
+    </div>
   </div>
+</div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+<div id="expModal" class="mbd">
+  <div class="mdl">
+    <h2 id="expTitle">جاري تصدير الفيديو...</h2>
+    <p id="expMsg" class="hint">سيب الصفحة مفتوحة ومتقفلش الشاشة لحد ما يخلص التصدير.</p>
+    <div class="ptrack"><div id="expFill" class="pfill"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:9px"><span id="expPct">0%</span><span id="expTime">00:00 / 00:00</span></div>
+    <div id="expDone" style="display:none;flex-direction:column;gap:8px">
+      <a id="expLink" download="whiteboard.webm" style="text-decoration:none"><button type="button" class="ok" style="width:100%">⬇️ تحميل الفيديو على التليفون</button></a>
+      <p id="expNote" class="hint" style="margin:0"></p>
+    </div>
+    <div class="strip" style="justify-content:flex-end;margin-top:9px">
+      <button type="button" id="cancelExp" class="er sm">إلغاء</button>
+      <button type="button" id="closeExp" class="sm" style="display:none">إغلاق</button>
+    </div>
+  </div>
+</div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script>
-    'use strict';
+<div id="toast" class="toast"></div>
 
-    /* =====================================================================
-     * 1. CONSTANTS, STATE & BOARD ACCENT PALETTE
-     * ===================================================================== */
-    const IDB_NAME = 'WhiteboardStudioProV3';
-    const IDB_VERSION = 1;
-    const BOARD_ACCENTS = ['#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#06b6d4'];
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const lerp = (a,b,t) => a+(b-a)*t;
+const easeOut = t => 1-Math.pow(1-clamp(t,0,1),3);
+const easeIO = t => { t=clamp(t,0,1); return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+const uid = () => 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt = s => { s=Math.max(0,Math.floor(s||0)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let tTimer;
+const toast = (m,ms=2600) => { const e=$('toast'); e.textContent=m; e.classList.add('show'); clearTimeout(tTimer); tTimer=setTimeout(()=>e.classList.remove('show'),ms); };
+const loadImg = src => new Promise((res,rej)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=rej; im.src=src; });
+const defBoard = () => ({title:'',layout:'sequence',showArrows:true,showNumbers:true,startNumber:1,exitTransition:'erase'});
+const defSet = () => ({aspectRatio:'9:16',quality:'720',theme:'white',drawStyle:'sketch_then_color',strokeWidth:2.2,edgeThresh:42,drawRatio:.65,smartCamera:false,badgeShape:'circle',badgePos:'top',badgeColor:'#2563eb',arrowColor:'#ef4444',handScale:100,handVisibility:'auto',activeDrawHandId:null,activeEraseHandId:null,penSfx:false,penSfxVol:12,captionsEnabled:true,captionFont:'Cairo',captionSize:34,captionY:14,captionColor:'#ffffff',captionBgColor:'#0f172a',captionBgAlpha:82,logoEnabled:true,logoPos:'top-left',logoSize:12,logoAlpha:85,safeZoneOn:false,safePlatform:'all'});
 
-    const RESOLUTIONS = {
-      '9:16': { '480p': [480, 854], '720p': [720, 1280], '1080p': [1080, 1920] },
-      '16:9': { '480p': [854, 480], '720p': [1280, 720], '1080p': [1920, 1080] }
+const S = {scenes:[],settings:defSet(),hands:[],presets:[],logoDataUrl:null,logoImg:null,customFontName:null,customFontDataUrl:null,audioFileName:'',audioDuration:0,audioDataUrl:null,audioBuffer:null,isPlaying:false,currentTime:0,totalDuration:0,draftGate:true};
+const cache = new Map(), hCache = new Map(), cam = {x:0,y:0,z:1};
+const pAudio = new Audio(); pAudio.preload='auto';
+let raf=0, lastMs=0, saveTm=null, expAbort=false, expUrl=null, mRec=null, expAC=null, pHand=null, penAud=null;
+
+let dbP=null;
+const openDB = () => dbP || (dbP=new Promise((res,rej)=>{
+  if(!window.indexedDB){rej(new Error('no idb'));return;}
+  const r=indexedDB.open('whiteboard_pro_db',1);
+  r.onupgradeneeded=e=>{ const d=e.target.result; if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv'); };
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+}));
+const dbGet = async k => { try{const d=await openDB(); return await new Promise((res,rej)=>{const q=d.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}catch{return null;} };
+const dbSet = async (k,v) => { const d=await openDB(); return new Promise((res,rej)=>{const q=d.transaction('kv','readwrite').objectStore('kv').put(v,k);q.onsuccess=()=>res(true);q.onerror=()=>rej(q.error);}); };
+const dbDel = async k => { try{const d=await openDB(); return await new Promise((res,rej)=>{const q=d.transaction('kv','readwrite').objectStore('kv').delete(k);q.onsuccess=()=>res(true);q.onerror=()=>rej(q.error);});}catch{return false;} };
+
+const chip = (t,c) => { const e=$('draftChip'); e.textContent=t; e.className='chip'+(c?' '+c:''); };
+const dirty = () => { chip('تغييرات غير محفوظة','dirty'); if(!S.draftGate)return; clearTimeout(saveTm); saveTm=setTimeout(()=>saveDraft(true),1100); };
+const serialize = () => ({
+  v:2,settings:JSON.parse(JSON.stringify(S.settings)),
+  scenes:S.scenes.map(s=>({...s,board:s.board?JSON.parse(JSON.stringify(s.board)):defBoard()})),
+  logoDataUrl:S.logoDataUrl,customFontName:S.customFontName,customFontDataUrl:S.customFontDataUrl,
+  audioFileName:S.audioFileName,audioDuration:S.audioDuration,
+  audioDataUrl:(S.audioDataUrl&&S.audioDataUrl.length<35e6)?S.audioDataUrl:null
+});
+async function saveDraft(silent){
+  try{ await dbSet('draft',serialize()); chip('مسودة محفوظة','saved'); if(!silent)toast('تم حفظ المسودة'); }
+  catch{ chip('تعذر الحفظ','dirty'); if(!silent)toast('المساحة ممتلئة — صدّر JSON احتياطي'); }
+}
+async function applyProj(d){
+  if(!d)return;
+  S.settings=Object.assign(defSet(),d.settings||{});
+  S.scenes=Array.isArray(d.scenes)?d.scenes.map((s,i)=>({id:s.id||uid(),title:s.title||'',caption:s.caption||'',start:Number(s.start)||0,end:Math.max((Number(s.start)||0)+.5,Number(s.end)||4),newBoard:i===0?true:!!s.newBoard,revealMode:s.revealMode||'hand',emphasis:s.emphasis||'none',imgDataUrl:s.imgDataUrl||'',imgW:s.imgW||512,imgH:s.imgH||512,board:Object.assign(defBoard(),s.board||{})})):[];
+  S.logoDataUrl=d.logoDataUrl||null;
+  S.logoImg=S.logoDataUrl?await loadImg(S.logoDataUrl).catch(()=>null):null;
+  if(d.customFontName&&d.customFontDataUrl) await regFont(d.customFontName,d.customFontDataUrl,false);
+  S.audioFileName=d.audioFileName||''; S.audioDuration=Number(d.audioDuration)||0; S.audioDataUrl=d.audioDataUrl||null; S.audioBuffer=null;
+  if(S.audioDataUrl){pAudio.src=S.audioDataUrl; decodeAud(S.audioDataUrl);} else pAudio.removeAttribute('src');
+  cache.clear(); recalc(); syncUI(); await prepAll(); renderPrev(); S.draftGate=true; chip('مسودة محفوظة','saved');
+}
+
+function durl2buf(u){ const b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length); for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i); return a.buffer; }
+async function decodeAud(u){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+    const c=new AC(), buf=await c.decodeAudioData(durl2buf(u)); S.audioBuffer=buf;
+    if(!S.audioDuration&&buf.duration){S.audioDuration=buf.duration; updAudUI();}
+    c.close().catch(()=>{});
+  }catch{}
+}
+const updAudUI = () => {
+  if(S.audioFileName){ $('audioInfo').textContent='🎧 '+S.audioFileName+' — '+fmt(S.audioDuration); $('delAudio').disabled=false; $('syncAudio').disabled=!S.scenes.length; }
+  else { $('audioInfo').textContent='لا يوجد ملف صوتي مرفوع حالياً'; $('delAudio').disabled=true; $('syncAudio').disabled=true; }
+};
+function makePen(ctx,vol){
+  const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate), ch=b.getChannelData(0);
+  for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+  const src=ctx.createBufferSource(); src.buffer=b; src.loop=true;
+  const flt=ctx.createBiquadFilter(); flt.type='bandpass'; flt.frequency.value=1750; flt.Q.value=1.6;
+  const g=ctx.createGain(); g.gain.value=0; src.connect(flt); flt.connect(g);
+  const tv=clamp((vol||0)/100,0,.5)*.25;
+  return {node:g,start(){try{src.start();}catch{}},set(on){g.gain.setTargetAtTime(on?tv:0,ctx.currentTime,.03);},stop(){try{g.gain.value=0;src.stop();}catch{}}};
+}
+const stopPen=()=>{if(!penAud)return;try{penAud.ctrl.stop();penAud.ctx.close().catch(()=>{});}catch{}penAud=null;};
+const startPen=()=>{
+  stopPen(); if(!S.settings.penSfx||S.settings.penSfxVol<=0)return;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),ctrl=makePen(ctx,S.settings.penSfxVol);ctrl.node.connect(ctx.destination);ctrl.start();penAud={ctx,ctrl};}catch{}
+};
+async function regFont(name,url,act){
+  try{
+    const ff=new FontFace(name,'url('+url+')'); document.fonts.add(await ff.load());
+    S.customFontName=name; S.customFontDataUrl=url;
+    const sel=$('capFont');
+    if(!Array.from(sel.options).some(o=>o.value===name)){ const o=document.createElement('option'); o.value=name; o.textContent='★ '+name; sel.insertBefore(o,sel.firstChild); }
+    if(act){S.settings.captionFont=name; sel.value=name;}
+    $('delFont').style.display='inline-flex'; $('fontInfo').textContent='الخط المخصص: '+name;
+  }catch{ toast('تعذر تحميل الخط'); }
+}
+
+function hasAlpha(ctx,w,h){
+  const d=ctx.getImageData(0,0,w,h).data; let tr=0,ck=0,st=Math.max(1,Math.floor(w*h/3500));
+  for(let i=3;i<d.length;i+=4*st){ck++;if(d[i]<235)tr++;}
+  return ck>0&&tr/ck>.03;
+}
+function procHand(im,tol,keepA){
+  const sc=Math.min(1,520/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height));
+  const w=Math.max(1,Math.round((im.naturalWidth||im.width)*sc)), h=Math.max(1,Math.round((im.naturalHeight||im.height)*sc));
+  const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+  const ctx=cv.getContext('2d',{willReadFrequently:true}); ctx.drawImage(im,0,0,w,h);
+  if(!keepA&&tol>0){
+    const id=ctx.getImageData(0,0,w,h), d=id.data, vis=new Uint8Array(w*h), q=new Int32Array(w*h);
+    let qh=0,qt=0;
+    const pts=[[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[0,h>>1],[w-1,h>>1]];
+    const ref=pts.map(([x,y])=>{const i=(y*w+x)*4;return[d[i],d[i+1],d[i+2]];});
+    const td=Math.pow(tol*2.1,2);
+    const isBg=p=>{
+      const i=p*4; if(d[i+3]<40)return true;
+      const r=d[i],g=d[i+1],b=d[i+2],lm=.299*r+.587*g+.114*b;
+      if(lm>248-tol*.9&&(Math.max(r,g,b)-Math.min(r,g,b))<28+tol*.4)return true;
+      for(let c=0;c<ref.length;c++){const dr=r-ref[c][0],dg=g-ref[c][1],db=b-ref[c][2];if(dr*dr+dg*dg+db*db<=td)return true;}
+      return false;
     };
+    const push=(x,y)=>{const p=y*w+x;if(!vis[p]&&isBg(p)){vis[p]=1;q[qt++]=p;}};
+    for(let x=0;x<w;x++){push(x,0);push(x,h-1);} for(let y=0;y<h;y++){push(0,y);push(w-1,y);}
+    while(qh<qt){const p=q[qh++];d[p*4+3]=0;const x=p%w,y=(p-x)/w;if(x>0)push(x-1,y);if(x<w-1)push(x+1,y);if(y>0)push(x,y-1);if(y<h-1)push(x,y+1);}
+    ctx.putImageData(id,0,0);
+  }
+  const fd=ctx.getImageData(0,0,w,h).data;
+  let mnx=w,mny=h,mxx=-1,mxy=-1,tx=w*.5,ty=h*.1,ft=false;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(fd[(y*w+x)*4+3]>35){if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;if(!ft){tx=x;ty=y;ft=true;}}
+  if(mxx<=mnx||mxy<=mny)return{cv,url:cv.toDataURL('image/png'),tx:.2,ty:.1};
+  mnx=Math.max(0,mnx-4);mny=Math.max(0,mny-4);mxx=Math.min(w-1,mxx+4);mxy=Math.min(h-1,mxy+4);
+  const cw=mxx-mnx+1,ch=mxy-mny+1,out=document.createElement('canvas');out.width=cw;out.height=ch;
+  out.getContext('2d').drawImage(cv,mnx,mny,cw,ch,0,0,cw,ch);
+  return{cv:out,url:out.toDataURL('image/png'),tx:clamp((tx-mnx)/cw,.02,.98),ty:clamp((ty-mny)/ch,.02,.98)};
+}
+function openHand(rawUrl,rawImg,type,ex){
+  const t=document.createElement('canvas');t.width=Math.min(180,rawImg.width);t.height=Math.min(180,rawImg.height);
+  const tc=t.getContext('2d');tc.drawImage(rawImg,0,0,t.width,t.height);
+  const ha=hasAlpha(tc,t.width,t.height);
+  pHand={id:ex?ex.id:uid(),type:ex?ex.type:type,rawUrl,rawImg,tol:ex?ex.tol:28,keepA:ex?!!ex.keepAlpha:ha,tx:ex?ex.tipX:null,ty:ex?ex.tipY:null,url:null,cv:null};
+  $('handModalTitle').textContent=pHand.type==='erase'?'ضبط يد الأستيكة':'ضبط يد الرسم وتحديد سن القلم';
+  $('handName').value=ex?ex.name:(pHand.type==='erase'?'يد أستيكة ':'يد رسم ')+(S.hands.filter(h=>h.type===pHand.type).length+1);
+  $('handTol').value=pHand.tol;$('handTolVal').textContent=pHand.tol;$('handKeepA').checked=pHand.keepA;
+  updHandCal(true); $('handModal').classList.add('show');
+}
+function updHandCal(rst){
+  if(!pHand)return;
+  const r=procHand(pHand.rawImg,pHand.tol,pHand.keepA);
+  pHand.url=r.url;pHand.cv=r.cv;
+  if(rst&&(pHand.tx==null||pHand.ty==null)){pHand.tx=r.tx;pHand.ty=r.ty;}
+  const c=$('handCalib'),sc=Math.min(280/r.cv.width,280/r.cv.height);
+  c.width=Math.max(10,Math.round(r.cv.width*sc));c.height=Math.max(10,Math.round(r.cv.height*sc));
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(r.cv,0,0,c.width,c.height);
+  const px=pHand.tx*c.width,py=pHand.ty*c.height;
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(px,py,9,0,Math.PI*2);ctx.moveTo(px-14,py);ctx.lineTo(px+14,py);ctx.moveTo(px,py-14);ctx.lineTo(px,py+14);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,2.8,0,Math.PI*2);ctx.fill();
+}
 
-    const DEFAULT_SETTINGS = {
-      aspectRatio: '9:16',
-      quality: '720p',
-      groupingMode: 'custom',     // 'custom' | 'global'
-      globalLayout: 'chain',      // 'single' | 'chain' | 'circle' | 'grid'
-      maxPerBoard: 3,             // 0 = all in one board
-      badgeStyle: 'circle',       // 'circle' | 'pill' | 'badge'
-      badgeColor: '#2563eb',
-      arrowColor: '#334155',
-      bgMode: 'paper',
-      drawSpeed: 0.70,
-      colorMode: 'after_lines',
-      direction: 'rtl',
-      transition: 'eraser',
-      smartCamera: false,         // OFF by default for rock-steady calm board
-      cameraZoom: 1.08,
-      showHand: true,
-      handShadow: true,
-      handScale: 100,
-      selectedDrawHandId: null,
-      selectedEraserHandId: null,
-      captionEnabled: true,
-      captionFont: 'Tajawal',
-      captionMode: 'chunks',
-      captionPos: 'bottom',
-      captionSizePct: 100,
-      captionColor: '#F5C542',
-      captionBg: '#111827',
-      captionOpacity: 85,
-      showLogo: true,
-      logoPos: 'top-right',
-      logoOpacity: 85,
-      logoSizePct: 13,
-      penSfx: false,              // OFF by default
-      penSfxVol: 30,
-      syncOffsetMs: 0,
-      safeZonesEnabled: false,
-      safeZonesPlatform: 'all',
-      autoSaveDraft: true
-    };
+async function prepScene(s){
+  if(!s.imgDataUrl)return null;
+  const th=S.settings.edgeThresh, dk=S.settings.theme==='dark', c0=cache.get(s.id);
+  if(c0&&c0.src===s.imgDataUrl&&c0.th===th&&c0.dk===dk)return c0;
+  const im=await loadImg(s.imgDataUrl);
+  const iw=im.naturalWidth||im.width||512, ih=im.naturalHeight||im.height||512;
+  s.imgW=iw;s.imgH=ih;
+  const cs=Math.min(1,700/Math.max(iw,ih)),cw=Math.max(1,Math.round(iw*cs)),ch=Math.max(1,Math.round(ih*cs));
+  const cCv=document.createElement('canvas');cCv.width=cw;cCv.height=ch;cCv.getContext('2d').drawImage(im,0,0,cw,ch);
+  const as=Math.min(1,210/Math.max(iw,ih)),aw=Math.max(12,Math.round(iw*as)),ah=Math.max(12,Math.round(ih*as));
+  const aCv=document.createElement('canvas');aCv.width=aw;aCv.height=ah;
+  const aC=aCv.getContext('2d',{willReadFrequently:true});aC.fillStyle='#fff';aC.fillRect(0,0,aw,ah);aC.drawImage(im,0,0,aw,ah);
+  const sd=aC.getImageData(0,0,aw,ah).data, gr=new Float32Array(aw*ah);
+  for(let i=0;i<aw*ah;i++){const j=i*4;gr[i]=.299*sd[j]+.587*sd[j+1]+.114*sd[j+2];}
+  const mask=new Uint8Array(aw*ah), ec=20+th*1.45, dc=115+(100-th)*.6;
+  const iCv=document.createElement('canvas');iCv.width=aw;iCv.height=ah;
+  const iC=iCv.getContext('2d'),iIm=iC.createImageData(aw,ah),id=iIm.data;
+  const ir=dk?241:22,ig=dk?245:28,ib=dk?249:36;
+  for(let y=1;y<ah-1;y++)for(let x=1;x<aw-1;x++){
+    const idx=y*aw+x;
+    const gx=-gr[idx-aw-1]+gr[idx-aw+1]-2*gr[idx-1]+2*gr[idx+1]-gr[idx+aw-1]+gr[idx+aw+1];
+    const gy=-gr[idx-aw-1]-2*gr[idx-aw]-gr[idx-aw+1]+gr[idx+aw-1]+2*gr[idx+aw]+gr[idx+aw+1];
+    if(Math.hypot(gx,gy)*.55>ec||gr[idx]<Math.min(115,dc*.72)){mask[idx]=1;const o=idx*4;id[o]=ir;id[o+1]=ig;id[o+2]=ib;id[o+3]=240;}
+  }
+  iC.putImageData(iIm,0,0);
+  const pts=[],st=aw>150?2:1;
+  for(let y=2;y<ah-2;y+=st)for(let x=2;x<aw-2;x+=st)if(mask[y*aw+x])pts.push([x,y]);
+  const cell=Math.max(4,st*3),cols=Math.ceil(aw/cell)+1,bk=new Map();
+  for(let i=0;i<pts.length;i++){const k=Math.floor(pts[i][1]/cell)*cols+Math.floor(pts[i][0]/cell);if(!bk.has(k))bk.set(k,[]);bk.get(k).push(i);}
+  const used=new Uint8Array(pts.length),raw=[],mj=Math.pow(st*3.1,2);
+  for(let i=0;i<pts.length;i++){
+    if(used[i])continue;used[i]=1;const chn=[pts[i]];let cx=pts[i][0],cy=pts[i][1];
+    while(chn.length<180){
+      const bx=Math.floor(cx/cell),by=Math.floor(cy/cell);let bi=-1,bd=mj;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        const L=bk.get((by+dy)*cols+(bx+dx));if(!L)continue;
+        for(let k=0;k<L.length;k++){const c=L[k];if(used[c])continue;const dxp=pts[c][0]-cx,dyp=pts[c][1]-cy,ds=dxp*dxp+dyp*dyp;if(ds<bd){bd=ds;bi=c;}}
+      }
+      if(bi<0)break;used[bi]=1;cx=pts[bi][0];cy=pts[bi][1];chn.push([cx,cy]);
+    }
+    if(chn.length>=4)raw.push(chn);
+  }
+  const ord=[],cu=new Uint8Array(raw.length);let ex=0,ey=0;
+  for(let step=0;step<raw.length;step++){
+    let bi=-1,bd=1e12,rv=false;
+    for(let i=0;i<raw.length;i++){
+      if(cu[i])continue;const a=raw[i][0],b=raw[i][raw[i].length-1];
+      const da=(a[0]-ex)**2+(a[1]-ey)**2;if(da<bd){bd=da;bi=i;rv=false;}
+      const db=(b[0]-ex)**2+(b[1]-ey)**2;if(db<bd){bd=db;bi=i;rv=true;}
+    }
+    if(bi<0)break;cu[bi]=1;const ps=rv?raw[bi].slice().reverse():raw[bi];
+    ord.push(ps.map((p,idx)=>{const pr=ps[Math.max(0,idx-1)],nx=ps[Math.min(ps.length-1,idx+1)];return[(pr[0]+2*p[0]+nx[0])*.25/aw,(pr[1]+2*p[1]+nx[1])*.25/ah];}));
+    const lp=ps[ps.length-1];ex=lp[0];ey=lp[1];
+  }
+  let strokes=ord,lens=[],tot=0;
+  for(const sp of strokes){let l=0;for(let i=1;i<sp.length;i++)l+=Math.hypot(sp[i][0]-sp[i-1][0],sp[i][1]-sp[i-1][1]);l=Math.max(.004,l);lens.push(l);tot+=l;}
+  if(!strokes.length){strokes=[[[.18,.22],[.82,.22],[.82,.78],[.18,.78],[.18,.22]]];lens=[2.4];tot=2.4;}
+  const e={src:s.imgDataUrl,th,dk,colorCanvas:cCv,inkCanvas:iCv,strokes,lens,tot,aspect:iw/ih};
+  cache.set(s.id,e); return e;
+}
+async function prepAll(){for(const s of S.scenes)try{await prepScene(s);}catch{}}
 
-    const app = {
-      db: null,
-      settings: { ...DEFAULT_SETTINGS },
-      width: 720,
-      height: 1280,
-      scenes: [],
-      captions: [],
-      hands: [],
-      presets: [],
-      audioBlob: null,
-      audioName: '',
-      audioType: '',
-      audioBuffer: null,
-      audioDuration: 0,
-      logoBlob: null,
-      logoName: '',
-      logoType: '',
-      logoImg: null,
-      logoUrl: null,
-      totalDuration: 0,
-      currentTime: 0,
-      isPlaying: false,
-      isExporting: false,
-      calibratingHandId: null,
-      draftSaveArmed: true,
-      draftHasChanges: false,
-      draftTimer: null
-    };
+function buildBoards(){
+  const bs=[];
+  S.scenes.forEach((s,i)=>{
+    if(i===0||s.newBoard||!bs.length){if(!s.board)s.board=defBoard();bs.push({cfg:s.board,scenes:[s],idxs:[i],start:s.start,end:s.end});}
+    else{const b=bs[bs.length-1];b.scenes.push(s);b.idxs.push(i);b.start=Math.min(b.start,s.start);b.end=Math.max(b.end,s.end);}
+  });
+  return bs;
+}
+function recalc(){
+  let mx=0;
+  for(const s of S.scenes){s.start=Math.max(0,Number(s.start)||0);s.end=Math.max(s.start+.5,Number(s.end)||s.start+4);if(s.end>mx)mx=s.end;}
+  S.totalDuration=Math.max(mx,S.audioDuration>0&&S.scenes.length?S.audioDuration:mx);
+  if(S.currentTime>S.totalDuration)S.currentTime=S.totalDuration;
+  $('scrub').max=Math.max(1,S.totalDuration).toFixed(2);
+  $('tTot').textContent=fmt(S.totalDuration);$('tCur').textContent=fmt(S.currentTime);
+  $('emptyCta').style.display=S.scenes.length?'none':'flex';
+  $('emptyCta').classList.toggle('dk',S.settings.theme==='dark');
+}
+const expDims = () => {
+  const q=S.settings.quality,p=S.settings.aspectRatio==='9:16';
+  if(q==='480')return p?{w:480,h:854}:{w:854,h:480};
+  if(q==='1080')return p?{w:1080,h:1920}:{w:1920,h:1080};
+  return p?{w:720,h:1280}:{w:1280,h:720};
+};
+function updSafe(){
+  const ov=$('safeOverlay');
+  if(!S.settings.safeZoneOn){ov.classList.remove('show');return;}
+  ov.classList.add('show');
+  if(S.settings.aspectRatio!=='9:16'){
+    ov.innerHTML='<div class="szZ" style="top:0;left:0;right:0;height:8%">الشريط العلوي</div><div class="szZ" style="bottom:0;left:0;right:0;height:12%">شريط التقدم</div><div class="szF" style="top:8%;bottom:12%;left:4%;right:4%"></div>';
+    return;
+  }
+  const p=S.settings.safePlatform;
+  const th=p==='tiktok'?12:(p==='shorts'?10:11),bh=p==='tiktok'?24:(p==='shorts'?22:(p==='reels'?21:20)),rw=p==='tiktok'?18:(p==='shorts'?17:(p==='reels'?15:16));
+  ov.innerHTML='<div class="szZ" style="top:0;left:0;right:0;height:'+th+'%">الشريط العلوي</div><div class="szZ" style="bottom:0;left:0;right:0;height:'+bh+'%">الوصف واسم القناة</div><div class="szZ" style="top:'+th+'%;bottom:'+bh+'%;right:0;width:'+rw+'%;writing-mode:vertical-rl">التفاعل</div><div class="szF" style="top:'+th+'%;bottom:'+bh+'%;left:3%;right:'+rw+'%"></div>';
+}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
-    // Canvas & Offscreen Buffers
-    const stageCanvas = document.getElementById('stage-canvas');
-    const stageCtx = stageCanvas.getContext('2d');
-    const bgCanvas = document.createElement('canvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    let bgKey = '';
-    const bufA = document.createElement('canvas');
-    const ctxA = bufA.getContext('2d');
-    const bufB = document.createElement('canvas');
-    const ctxB 
+function drawBg(c,w,h,t){
+  if(t==='chroma'){c.fillStyle='#00FF00';c.fillRect(0,0,w,h);return;}
+  if(t==='dark'){c.fillStyle='#111827';c.fillRect(0,0,w,h);c.strokeStyle='rgba(148,163,184,.06)';c.lineWidth=1;const g=Math.round(w*.075);c.beginPath();for(let y=g;y<h;y+=g){c.moveTo(0,y);c.lineTo(w,y);}c.stroke();return;}
+  if(t==='warm'){c.fillStyle='#f6efe2';c.fillRect(0,0,w,h);c.fillStyle='rgba(120,90,45,.03)';for(let i=0;i<110;i++)c.fillRect(((i*73)%997)/997*w,((i*191)%991)/991*h,2,2);return;}
+  if(t==='lined'){c.fillStyle='#fdfcf7';c.fillRect(0,0,w,h);const g=Math.max(22,Math.round(h*.042));c.strokeStyle='rgba(59,130,246,.18)';c.lineWidth=1;c.beginPath();for(let y=g;y<h;y+=g){c.moveTo(0,y);c.lineTo(w,y);}c.stroke();c.strokeStyle='rgba(239,68,68,.2)';c.beginPath();c.moveTo(w*.9,0);c.lineTo(w*.9,h);c.stroke();return;}
+  if(t==='dotted'){c.fillStyle='#faf9f5';c.fillRect(0,0,w,h);const g=Math.max(20,Math.round(w*.048));c.fillStyle='rgba(100,116,139,.25)';for(let y=g/2;y<h;y+=g)for(let x=g/2;x<w;x+=g){c.beginPath();c.arc(x,y,1.5,0,Math.PI*2);c.fill();}return;}
+  c.fillStyle='#fff';c.fillRect(0,0,w,h);
+}
+function slotRects(b,w,h){
+  const n=b.scenes.length,pt=h>w,ht=!!(b.cfg.title&&b.cfg.title.trim());
+  const tp=ht?h*(pt?.12:.14):h*.06, bp=S.settings.captionsEnabled?h*(S.settings.captionY/100+(pt?.13:.15)):h*.07;
+  const sp=w*.06,ax=sp,ay=tp,aw=w-sp*2,ah=Math.max(120,h-tp-bp);
+  if(n===1)return[{x:ax,y:ay,w:aw,h:ah}];
+  const lay=b.cfg.layout||'sequence', rs=[];
+  if(lay==='circle'){
+    const cx=ax+aw/2,cy=ay+ah/2,rx=aw*(n<=3?.28:.31),ry=ah*(n<=3?.28:.31),bw=aw*(n<=3?.42:n<=4?.38:.33),bh=ah*(n<=3?.34:n<=4?.3:.25);
+    for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI*2/n;rs.push({x:cx+Math.cos(a)*rx-bw/2,y:cy+Math.sin(a)*ry-bh/2,w:bw,h:bh});}
+    return rs;
+  }
+  if(lay==='grid'||(lay==='sequence'&&n>=4)){
+    const cols=pt?2:(n<=3?n:Math.ceil(n/2)),rows=Math.ceil(n/cols),gx=aw*.06,gy=ah*.055,cw=(aw-gx*(cols-1))/cols,ch=(ah-gy*(rows-1))/rows;
+    for(let i=0;i<n;i++){const r=Math.floor(i/cols);let col=i%cols;if(!(lay==='sequence'&&r%2===1))col=(cols-1)-col;rs.push({x:ax+col*(cw+gx),y:ay+r*(ch+gy),w:cw,h:ch});}
+    return rs;
+  }
+  if(pt){const gy=ah*.075,ch=(ah-gy*(n-1))/n;for(let i=0;i<n;i++)rs.push({x:ax+aw*.04,y:ay+i*(ch+gy),w:aw*.92,h:ch});}
+  else{const gx=aw*.07,cw=(aw-gx*(n-1))/n;for(let i=0;i<n;i++){const col=(n-1)-i;rs.push({x:ax+col*(cw+gx),y:ay+ah*.06,w:cw,h:ah*.88});}}
+  return rs;
+}
+const contain=(r,asp)=>{let w=r.w,h=r.w/asp;if(h>r.h){h=r.h;w=r.h*asp;}return{x:r.x+(r.w-w)/2,y:r.y+(r.h-h)/2,w,h};};
+
+function drawArrow(c,f,t,circ,p,ref){
+  if(p<=.01)return;const ep=easeOut(p),x1=f.x+f.w/2,y1=f.y+f.h/2,x2=t.x+t.w/2,y2=t.y+t.h/2,d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;
+  const p1=Math.min(f.w,f.h)*.49,p2=Math.min(t.w,t.h)*.51,sx=x1+ux*p1,sy=y1+uy*p1,ex=x2-ux*p2,ey=y2-uy*p2,bd=circ?.22:.07;
+  const mx=(sx+ex)/2-(ey-sy)*bd,my=(sy+ey)/2+(ex-sx)*bd,lw=clamp(ref*.0085,3,8);
+  c.save();c.strokeStyle=c.fillStyle=S.settings.arrowColor||'#ef4444';c.lineWidth=lw;c.lineCap='round';
+  const sg=22,ms=Math.max(1,Math.floor(sg*ep));let lx=sx,ly=sy,px=sx,py=sy;c.beginPath();c.moveTo(sx,sy);
+  for(let i=1;i<=ms;i++){const u=i/sg,mu=1-u;px=lx;py=ly;lx=mu*mu*sx+2*mu*u*mx+u*u*ex;ly=mu*mu*sy+2*mu*u*my+u*u*ey;c.lineTo(lx,ly);}
+  c.stroke();
+  if(ep>.25){const a=Math.atan2(ly-py,lx-px),hd=lw*2.8;c.beginPath();c.moveTo(lx,ly);c.lineTo(lx-hd*Math.cos(a-.52),ly-hd*Math.sin(a-.52));c.lineTo(lx-hd*Math.cos(a+.52),ly-hd*Math.sin(a+.52));c.closePath();c.fill();}
+  c.restore();
+}
+function drawHand(c,px,py,type,w,h){
+  if(S.settings.handVisibility==='none')return;
+  const sc=(S.settings.handScale||100)/100,aid=type==='erase'?S.settings.activeEraseHandId:S.settings.activeDrawHandId;
+  let hd=S.hands.find(x=>x.id===aid&&x.type===type)||S.hands.find(x=>x.type===type)||(type==='draw'?S.hands[0]:null);
+  if(hd&&hCache.has(hd.id)){
+    const im=hCache.get(hd.id),rs=Math.min(w,h)*.44*sc,asp=(im.naturalWidth||im.width)/Math.max(1,im.naturalHeight||im.height);
+    let dw=rs,dh=rs/asp;if(asp<1){dh=rs;dw=rs*asp;}
+    c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=Math.max(6,rs*.04);c.shadowOffsetX=4;c.shadowOffsetY=6;
+    c.drawImage(im,px-hd.tipX*dw,py-hd.tipY*dh,dw,dh);c.restore();return;
+  }
+  if(S.settings.handVisibility==='uploaded_only')return;
+  c.save();c.translate(px,py);const k=Math.min(w,h)*.0022*sc;c.scale(k,k);
+  if(type==='erase'){c.rotate(-.35);c.fillStyle='#fde68a';c.strokeStyle='#92400e';c.lineWidth=3;rr(c,-18,-12,54,24,6);c.fill();c.stroke();c.fillStyle='#e2e8f0';rr(c,-22,-12,18,24,4);c.fill();c.stroke();}
+  else{c.rotate(.55);c.fillStyle='#1e293b';c.beginPath();c.moveTo(0,0);c.lineTo(-9,-22);c.lineTo(9,-22);c.closePath();c.fill();c.fillStyle='#2563eb';rr(c,-11,-135,22,115,6);c.fill();c.fillStyle='#f8fafc';rr(c,-11,-55,22,14,2);c.fill();}
+  c.restore();
+}
+function drawHeader(c,sl,num,title,hb,ht,ref,a){
+  if((!hb&&!ht)||a<=.01)return;
+  c.save();c.globalAlpha*=a;const bs=clamp(Math.round(ref*.056),24,50),ty=sl.y+bs*.56,fn=S.settings.captionFont||'Cairo';
+  if(hb){
+    con
