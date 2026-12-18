@@ -1,0 +1,831 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أستوديو الوايت بورد برو — نسخة التليفون</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Arabic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            tajawal: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
+            cairo: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
+            plex: ['"IBM Plex Sans Arabic"', 'Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#080c14',
+              panel: '#101624',
+              card: '#172033',
+              card2: '#1d2840',
+              border: '#26334d',
+              primary: '#3b82f6',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #080c14;
+      color: #f1f5f9;
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    input[type="range"] {
+      accent-color: #3b82f6;
+      height: 6px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .checker-bg {
+      background-image:
+        linear-gradient(45deg, #243047 25%, transparent 25%),
+        linear-gradient(-45deg, #243047 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #243047 75%),
+        linear-gradient(-45deg, transparent 75%, #243047 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #080c14; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #26334d; border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .color-input {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1px solid #26334d;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-input::-webkit-color-swatch { border: none; border-radius: 7px; }
+    .tab-active {
+      background: #3b82f6 !important;
+      color: #ffffff !important;
+      border-color: #3b82f6 !important;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+    #stageWrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      border: 1px solid #26334d;
+    }
+    #stageWrapper.ratio-9-16 {
+      aspect-ratio: 9 / 16;
+      height: min(44vh, 500px);
+      width: auto;
+    }
+    #stageWrapper.ratio-16-9 {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+    }
+    @media (min-width: 1024px) {
+      #stageWrapper.ratio-9-16 { height: min(calc(100vh - 230px), 680px); }
+      #stageWrapper.ratio-16-9 { max-width: 860px; }
+    }
+    #safeZonesOverlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-studio-bg text-slate-100">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-studio-panel/95 backdrop-blur border-b border-studio-border px-3 py-2">
+    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center shrink-0 shadow">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold text-white truncate leading-tight">أستوديو الوايت بورد برو</h1>
+            <span id="draftStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600/60 text-slate-300 shrink-0">مسودة جاهزة</span>
+          </div>
+          <p class="text-[10px] text-slate-400 hidden sm:block">نسخة التليفون • سبورات مخصصة لكل جزء • أيدي PNG حقيقية • خطوط أمان</p>
+        </div>
+      </div>
+
+      <!-- Ratio + Quality + Safe Zones + Export -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex bg-studio-card p-0.5 rounded-lg border border-studio-border text-[11px] font-bold">
+          <button id="btn-ratio-9-16" onclick="setAspectRatio('9:16')" class="px-2.5 py-1 rounded-md bg-studio-primary text-white transition">9:16 ريلز</button>
+          <button id="btn-ratio-16-9" onclick="setAspectRatio('16:9')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">16:9 يوتيوب</button>
+        </div>
+
+        <select id="quality-select" onchange="setQuality(this.value)" class="bg-studio-card border border-studio-border rounded-lg px-2 py-1 text-[11px] font-bold text-amber-300 focus:outline-none">
+          <option value="480p">480p سريع</option>
+          <option value="720p" selected>720p HD</option>
+          <option value="1080p">1080p FHD</option>
+        </select>
+
+        <button id="btn-header-safe" onclick="toggleSafeZones()" class="px-2 py-1 rounded-lg bg-studio-card border border-studio-border text-slate-300 text-[11px] font-bold transition flex items-center gap-1">
+          <span>🛡️</span>
+          <span class="hidden sm:inline">خطوط الأمان</span>
+        </button>
+
+        <button onclick="startVideoExport()" class="px-3 py-1.5 rounded-lg bg-gradient-to-l from-blue-600 to-emerald-600 hover:brightness-110 active:scale-95 text-white text-[11px] font-extrabold shadow flex items-center gap-1">
+          <span>🎬</span>
+          <span>تصدير الفيديو</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NON-DESTRUCTIVE DRAFT RESTORE BANNER ==================== -->
+  <div id="draftRestoreBanner" class="hidden bg-indigo-950/95 border-b border-indigo-500/40 px-3 py-2">
+    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-indigo-100 font-bold">
+        <span>💾</span>
+        <span id="draftBannerText">توجد مسودة محفوظة سابقاً</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="restoreDraftFromIDB(true)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition">استعادة</button>
+        <button onclick="dismissDraftBannerOnly()" class="px-3 py-1 rounded-lg bg-studio-card hover:bg-studio-border border border-studio-border text-slate-200 font-bold transition">تجاهل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="flex-1 w-full max-w-[1480px] mx-auto flex flex-col lg:flex-row gap-3 p-2.5 sm:p-3">
+
+    <!-- ========== TABBED CONTROL PANEL (6 TABS) ========== -->
+    <aside class="order-2 lg:order-1 w-full lg:w-[440px] lg:shrink-0 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden lg:max-h-[calc(100vh-80px)]">
+
+      <!-- Scrollable Mobile-Friendly 6-Tab Bar -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1 p-2 bg-studio-bg/70 border-b border-studio-border shrink-0">
+        <button id="tab-btn-scenes" onclick="switchTab('scenes')" class="tab-btn tab-active shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 transition flex items-center gap-1">
+          <span>🖼️</span><span>المشاهد</span>
+        </button>
+        <button id="tab-btn-board" onclick="switchTab('board')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
+          <span>📋</span><span>السبورة</span>
+        </button>
+        <button id="tab-btn-hands" onclick="switchTab('hands')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
+          <span>✋</span><span>الأيدي</span>
+        </button>
+        <button id="tab-btn-caption" onclick="switchTab('caption')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
+          <span>💬</span><span>الكابشن</span>
+        </button>
+        <button id="tab-btn-audio" onclick="switchTab('audio')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
+          <span>🏷️</span><span>اللوجو والصوت</span>
+        </button>
+        <button id="tab-btn-presets" onclick="switchTab('presets')" class="tab-btn shrink-0 py-2 px-3 rounded-xl border border-transparent text-[11px] font-bold text-slate-300 hover:bg-studio-card transition flex items-center gap-1">
+          <span>💾</span><span>القوالب والمسودة</span>
+        </button>
+      </nav>
+
+      <!-- Tab Body -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-3">
+
+        <!-- ==================== TAB 1: المشاهد (Mixed Boards!) ==================== -->
+        <div id="tab-panel-scenes" class="tab-panel space-y-3">
+          <!-- Upload Toolbar -->
+          <div class="grid grid-cols-2 gap-2">
+            <label for="images-input" class="border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-2.5 text-center bg-studio-card/70 cursor-pointer transition">
+              <input id="images-input" type="file" accept="image/*" multiple class="hidden" onchange="handleImagesUpload(event)" />
+              <div class="text-xs font-extrabold text-emerald-300">+ رفع صور المشاهد</div>
+              <div id="scenes-count-badge" class="text-[10px] text-slate-400 mt-0.5">0 صور</div>
+            </label>
+
+            <label for="audio-input-quick" class="border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-2.5 text-center bg-studio-card/70 cursor-pointer transition">
+              <input id="audio-input-quick" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+              <div class="text-xs font-extrabold text-blue-300 truncate">🎙️ صوت التعليق</div>
+              <div id="audio-duration-quick" class="text-[10px] text-slate-400 mt-0.5 truncate">MP3 / WAV</div>
+            </label>
+          </div>
+
+          <!-- Quick Mixed-Boards Toolbar -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-2.5 space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="loadDemoProject()" class="flex-1 min-w-[160px] py-2 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-[11px] font-extrabold transition active:scale-95">
+                ⚡ تجربة مثال جاهز (سبورات مختلطة)
+              </button>
+              <button onclick="distributeTimingsAuto()" class="py-2 px-2.5 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
+                ⏱️ توزيع الوقت تلقائياً
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="setAllScenesSameBoard(false)" class="py-1.5 px-2 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
+                📄 كل مشهد في سبورة
+              </button>
+              <button onclick="setAllScenesSameBoard(true)" class="py-1.5 px-2 rounded-lg bg-studio-bg hover:bg-studio-border border border-studio-border text-slate-200 text-[11px] font-bold">
+                🔗 دمج الكل في سبورة
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Script / SRT Paste Box -->
+          <details class="bg-studio-card border border-studio-border rounded-xl overflow-hidden">
+            <summary class="px-3 py-2 text-xs font-extrabold text-white cursor-pointer flex items-center justify-between select-none">
+              <span>📝 لصق أو رفع السكريبت (SRT / نص)</span>
+              <span id="captions-count-badge" class="text-[10px] font-bold text-amber-300">0 كابشن</span>
+            </summary>
+            <div class="px-3 pb-3 pt-1 space-y-2 border-t border-studio-border/60">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] text-slate-400">يدعم SRT أو 00:00 - 00:03 | نص</span>
+                <label for="srt-input" class="text-[11px] font-bold text-blue-400 hover:text-blue-300 cursor-pointer">
+                  📄 رفع ملف SRT
+                  <input id="srt-input" type="file" accept=".srt,.txt" class="hidden" onchange="handleSrtUpload(event)" />
+                </label>
+              </div>
+              <textarea id="script-textarea" rows="4" oninput="onScriptEdited()" placeholder="00:00 - 00:03 | مقدمة الدرس&#10;00:03 - 00:06 | المرحلة الأولى..." class="w-full bg-studio-bg border border-studio-border rounded-xl p-2 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-studio-primary"></textarea>
+              <button onclick="applyScriptAndParse(true)" class="w-full py-1.5 rounded-lg bg-studio-primary hover:bg-blue-500 text-white text-[11px] font-extrabold">
+                مزامنة وتطبيق السكريبت والكابشن
+              </button>
+            </div>
+          </details>
+
+          <!-- Grouped Boards & Scenes List -->
+          <div id="scenes-list" class="space-y-3"></div>
+        </div>
+
+        <!-- ==================== TAB 2: السبورة ==================== -->
+        <div id="tab-panel-board" class="tab-panel hidden space-y-3">
+          <!-- Grouping Mode -->
+          <div class="bg-studio-card border border-blue-500/40 rounded-xl p-3 space-y-2.5">
+            <h2 class="text-xs font-extrabold text-blue-300">🧩 نظام تقسيم السبورات</h2>
+            <select id="opt-grouping-mode" onchange="onSettingChange(); renderScenesList();" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2.5 py-2 text-xs font-bold text-white">
+              <option value="custom" selected>مخصص لكل جزء من السكريبت (الأفضل)</option>
+              <option value="global">تطبيق عام على الفيديو كله</option>
+            </select>
+            <p class="text-[10px] text-slate-400 leading-relaxed">
+              في الوضع <b>المخصص</b>، يمكنك جعل مشهد 1 في سبورة لوحده، ودمج المشاهد 2–4 كسلسلة بأسهم في سبورة 2، ثم العودة لسبورة مستقلة في مشهد 5!
+            </p>
+
+            <div id="global-override-controls" class="hidden grid grid-cols-2 gap-2 pt-2 border-t border-studio-border/60">
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">التخطيط العام</label>
+                <select id="opt-global-layout" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="single">صورة واحدة</option>
+                  <option value="chain" selected>خطوات متتالية</option>
+                  <option value="circle">دائرة خطوات</option>
+                  <option value="grid">شبكة منظمة</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">عدد الصور بالسبورة</label>
+                <select id="opt-max-per-board" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="0">الكل في سبورة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Numbering & Arrows Style -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <h2 class="text-xs font-extrabold text-emerald-300">🔢 شكل الترقيم والأسهم</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">شكل الرقم</label>
+                <select id="opt-badge-style" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="circle" selected>دائرة</option>
+                  <option value="pill">كبسولة (Pill)</option>
+                  <option value="badge">مربع مدوّر</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">لون الرقم والسهم</label>
+                <div class="flex items-center gap-2">
+                  <input id="opt-badge-color" type="color" value="#2563eb" oninput="onSettingChange()" class="color-input" title="لون الرقم" />
+                  <input id="opt-arrow-color" type="color" value="#334155" oninput="onSettingChange()" class="color-input" title="لون السهم" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backgrounds -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <h2 class="text-xs font-extrabold text-white">🎨 خلفية السبورة</h2>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <button data-bg="white" onclick="setBgMode('white', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-white border border-slate-400 shrink-0"></span>أبيض نقي
+              </button>
+              <button data-bg="paper" onclick="setBgMode('paper', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#FAF6EE] border border-amber-300 shrink-0"></span>ورق دافئ
+              </button>
+              <button data-bg="paper_lined" onclick="setBgMode('paper_lined', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#fcf9f2] border border-blue-300 shrink-0"></span>دفتر مسطّر
+              </button>
+              <button data-bg="paper_grid" onclick="setBgMode('paper_grid', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#f8fafc] border border-slate-400 shrink-0"></span>ورق نقطي
+              </button>
+              <button data-bg="dark" onclick="setBgMode('dark', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#1E242B] border border-slate-500 shrink-0"></span>سبورة داكنة
+              </button>
+              <button data-bg="green" onclick="setBgMode('green', true)" class="bg-choice-btn p-2 rounded-xl border border-studio-border bg-studio-bg flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#00b140] border border-emerald-300 shrink-0"></span>كروما خضراء
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400">الكروما الخضراء <span class="font-mono text-emerald-300">#00b140</span> مسطحة ونقية 100% بدون أي نويز للتفريغ السريع.</p>
+          </div>
+
+          <!-- Drawing, Transition & Smart Camera -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <h2 class="text-xs font-extrabold text-white">🎬 الرسم والحركة والانتقال</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">سرعة الرسم</label>
+                <select id="opt-draw-speed" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="0.78">مع الكلام (sync)</option>
+                  <option value="0.50">سريعة (50%)</option>
+                  <option value="0.70" selected>متوسطة (70%)</option>
+                  <option value="0.88">بطيئة (88%)</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">وضع التلوين</label>
+                <select id="opt-color-mode" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="after_lines" selected>بعد الخطوط</option>
+                  <option value="after_each">مع الرسم</option>
+                  <option value="sketch_only">اسكتش فقط</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">الاتجاه</label>
+                <select id="opt-direction" onchange="onDirectionChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="rtl" selected>يمين لشمال (عربي)</option>
+                  <option value="ltr">شمال ليمين (إنجليزي)</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">الانتقال الافتراضي</label>
+                <select id="opt-transition" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="eraser" selected>الإيد تمسح بالأستيكة</option>
+                  <option value="fade">تلاشي ناعم</option>
+                  <option value="slide">سحب للجنب</option>
+                  <option value="wipe">مسح اللوحة</option>
+                  <option value="zoom_out">تكبير واختفاء</option>
+                  <option value="cut">قطع مباشر</option>
+                </select>
+              </div>
+            </div>
+            <label class="flex items-center justify-between bg-studio-bg/60 p-2 rounded-lg border border-studio-border cursor-pointer">
+              <span class="text-xs font-bold text-slate-200">الكاميرا الذكية (مغلقة افتراضياً للثبات التام)</span>
+              <input id="opt-smart-camera" type="checkbox" onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+            </label>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[10px]">
+                <span class="text-slate-400 font-bold">قرب الكاميرا</span>
+                <span id="val-camera-zoom" class="text-blue-400 font-bold">1.08x</span>
+              </div>
+              <input id="opt-camera-zoom" type="range" min="105" max="125" value="108" oninput="onSettingChange()" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: الأيدي ==================== -->
+        <div id="tab-panel-hands" class="tab-panel hidden space-y-3">
+          <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-2.5 text-[11px] text-blue-200 leading-relaxed">
+            ارفع صور أيدي PNG حقيقية من المعرض. التطبيق لا يرسم أي أيدي كرتونية مزيفة بالكود — ويزيل الخلفية البيضاء تلقائياً ويحفظها في <span class="font-mono">IndexedDB</span>.
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <label for="upload-draw-hand" class="py-2.5 px-2 rounded-xl bg-studio-primary hover:bg-blue-500 text-white text-xs font-extrabold text-center cursor-pointer transition">
+              <input id="upload-draw-hand" type="file" accept="image/*" multiple class="hidden" onchange="handleHandUpload(event, 'draw')" />
+              + إضافة يد رسم
+            </label>
+            <label for="upload-eraser-hand" class="py-2.5 px-2 rounded-xl bg-studio-card border border-amber-500/50 text-amber-300 text-xs font-extrabold text-center cursor-pointer transition">
+              <input id="upload-eraser-hand" type="file" accept="image/*" class="hidden" onchange="handleHandUpload(event, 'eraser')" />
+              + إضافة يد أستيكة
+            </label>
+          </div>
+
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
+                <input id="opt-show-hand" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+                <span>إظهار اليد</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer">
+                <input id="opt-hand-shadow" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+                <span>ظل ناعم</span>
+              </label>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300 font-bold">حجم اليد</span>
+                <span id="val-hand-scale" class="text-blue-400 font-bold">100%</span>
+              </div>
+              <input id="opt-hand-scale" type="range" min="50" max="160" value="100" oninput="onSettingChange()" class="w-full" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300 font-bold">حساسية إزالة الخلفية البيضاء</span>
+                <span id="val-bg-thresh" class="text-blue-400 font-bold">28</span>
+              </div>
+              <input id="opt-bg-thresh" type="range" min="10" max="65" value="28" oninput="document.getElementById('val-bg-thresh').textContent=this.value" class="w-full" />
+            </div>
+          </div>
+
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2">
+            <h3 class="text-xs font-extrabold text-slate-200">الأيدي المحفوظة</h3>
+            <div id="hands-grid" class="grid grid-cols-3 gap-2">
+              <div class="col-span-3 text-center py-4 text-xs text-slate-400">لم يتم رفع أي يد بعد.</div>
+            </div>
+          </div>
+
+          <div id="calibrator-box" class="hidden bg-studio-card border border-blue-500/40 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-white">🎯 المس سن القلم لضبط النقطة</h3>
+              <span id="tip-coords-badge" class="text-[10px] font-mono text-blue-300" dir="ltr">0%, 0%</span>
+            </div>
+            <div onclick="handleTipCalibrate(event)" class="relative w-full max-w-[240px] aspect-square mx-auto rounded-xl overflow-hidden checker-bg border border-studio-border cursor-crosshair">
+              <img id="calibrator-img" class="w-full h-full object-contain pointer-events-none select-none" />
+              <div id="calibrator-crosshair" class="absolute w-6 h-6 -ml-3 -mt-3 pointer-events-none flex items-center justify-center">
+                <span class="w-5 h-5 rounded-full border-2 border-red-500 bg-red-500/25"></span>
+                <span class="absolute w-1.5 h-1.5 rounded-full bg-red-500"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: الكابشن ==================== -->
+        <div id="tab-panel-caption" class="tab-panel hidden space-y-3">
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold text-white">💬 إعدادات الكابشن العربي</h2>
+              <label class="flex items-center gap-1.5 text-xs font-bold text-slate-200 cursor-pointer">
+                <input id="opt-caption-enabled" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+                <span>تفعيل</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">الخط</label>
+                <select id="opt-caption-font" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="Tajawal" selected>Tajawal</option>
+                  <option value="Cairo">Cairo</option>
+                  <option value="IBM Plex Sans Arabic">IBM Plex Arabic</option>
+                  <option value="system-ui">خط النظام</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-slate-400 font-bold">طريقة الظهور</label>
+                <select id="opt-caption-mode" onchange="applyScriptAndParse(true)" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                  <option value="chunks" selected>جمل قصيرة للريلز</option>
+                  <option value="word_by_word">كلمة بكلمة</option>
+                  <option value="full">الجملة كاملة</option>
+                </select>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] text-slate-400 font-bold">مكان الكابشن</label>
+              <select id="opt-caption-pos" onchange="onSettingChange()" class="w-full bg-studio-bg border border-studio-border rounded-lg px-2 py-1.5 text-xs font-bold text-white">
+                <option value="bottom" selected>أسفل الشاشة</option>
+                <option value="lower_third">أسفل المنتصف</option>
+                <option value="center">في المنتصف</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300 font-bold">حجم الخط</span>
+                <span id="val-caption-size" class="text-blue-400 font-bold">100%</span>
+              </div>
+              <input id="opt-caption-size" type="range" min="70" max="150" value="100" oninput="onSettingChange()" class="w-full" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center justify-between bg-studio-bg px-2.5 py-2 rounded-lg border border-studio-border text-xs font-bold">
+                <span>لون النص</span>
+                <input id="opt-caption-color" type="color" value="#F5C542" oninput="onSettingChange()" class="color-input !w-7 !h-7" />
+              </label>
+              <label class="flex items-center justify-between bg-studio-bg px-2.5 py-2 rounded-lg border border-studio-border text-xs font-bold">
+                <span>لون الخلفية</span>
+                <input id="opt-caption-bg" type="color" value="#111827" oninput="onSettingChange()" class="color-input !w-7 !h-7" />
+              </label>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300 font-bold">شفافية الخلفية</span>
+                <span id="val-caption-opacity" class="text-blue-400 font-bold">85%</span>
+              </div>
+              <input id="opt-caption-opacity" type="range" min="0" max="100" value="85" oninput="onSettingChange()" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: اللوجو والصوت ==================== -->
+        <div id="tab-panel-audio" class="tab-panel hidden space-y-3">
+          <!-- Voiceover Only (NO BGM!) -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold text-white">🎙️ الصوت الأساسي (Voiceover)</h2>
+              <button id="btn-clear-audio" onclick="clearAudio()" class="hidden text-[11px] text-red-400 font-bold">حذف</button>
+            </div>
+            <label for="audio-input-tab" class="block border-2 border-dashed border-studio-border hover:border-studio-primary rounded-xl p-3 text-center bg-studio-bg/50 cursor-pointer transition">
+              <input id="audio-input-tab" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+              <p id="audio-status" class="text-xs font-bold text-blue-300 truncate">اضغط لرفع MP3 / WAV / M4A</p>
+              <p id="audio-duration-label" class="text-[10px] text-slate-400 mt-0.5">بدون تراك موسيقى خلفية — أضف مؤثراتك بحرية في المونتاج</p>
+            </label>
+            <div class="space-y-1 pt-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300 font-bold">ضبط التزامن (Sync Offset)</span>
+                <span id="val-sync-offset" class="text-amber-300 font-mono font-bold" dir="ltr">0 ms</span>
+              </div>
+              <input id="opt-sync-offset" type="range" min="-1000" max="1000" step="50" value="0" oninput="onSettingChange()" class="w-full" dir="ltr" />
+            </div>
+            <div class="pt-2 border-t border-studio-border/60 space-y-2">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-xs font-bold text-slate-200">مؤثر صوت القلم أثناء الرسم</span>
+                <input id="opt-pen-sfx" type="checkbox" onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+              </label>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px]">
+                  <span class="text-slate-400 font-bold">مستوى صوت القلم</span>
+                  <span id="val-pen-sfx-vol" class="text-blue-400 font-bold">30%</span>
+                </div>
+                <input id="opt-pen-sfx-vol" type="range" min="5" max="100" value="30" oninput="onSettingChange()" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Channel Logo Watermark -->
+          <div class="bg-studio-card border border-studio-border rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold text-white">🏷️ لوجو القناة (Watermark)</h2>
+              <label class="flex items-center gap-1 text-[11px] font-bold text-slate-300 cursor-pointer">
+                <input id="opt-show-logo" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-blue-500 rounded" />
+                <span>إظهار</span>
+              </label>
+            </div>
+            <div class="flex gap-1.5">
+              <label for="logo-input" class="flex-1 py-2 px-3 rounded-xl bg-studio-bg border border-studio-border text-center text-xs font-bold text-slate-200 cursor-pointer hover:border-studio-primary truncate">
+                <input id="logo-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+                <span id="logo-status">رفع لوجو PNG شفاف</span>
+              </label>
+              <button id="btn-clear-logo" onclick="clearLogo()" class="hidden px-2.5 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">حذف</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="opt-logo-pos" onchange="onSettingChange()" class="bg-studio-bg border border-studio-border rounded-lg px-1.5 py-1.5 text-[10px] font-bold text-white">
+                <option value="top-right">أعلى يمين</option>
+                <option value="top-left">أعلى يسار</option>
+                <option value="bottom-right">أسفل يمين</option>
+                <option value="bottom-left">أسفل يسار</option>
+              </select>
+              <div class="flex flex-col justify-center">
+                <span class="text-[9px] text-slate-400">شفافية <b id="val-logo-opacity">85%</b></span>
+                <input id="opt-logo-opacity" type="range" min="15" max="100" value="85" oninput="onSettingChange()" />
+              </div>
+              <div class="flex flex-col justify-center">
+                <span class="text-[9px] text-slate-400">حجم <b id="val-logo-size">13%</b></span>
+                <input id="opt-logo-size" type="range" min="6" max="24" value="13" oninput="onSettingChange()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 6: القوالب والمسودة ==================== -->
+        <div id="tab-panel-presets" class="tab-panel hidden space-y-3">
+          <!-- Draft Manager -->
+          <div class="bg-studio-card border border-indigo-500/45 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold text-indigo-300">💾 إدارة المسودة (Draft Manager)</h2>
+              <label class="flex items-center gap-1 text-[11px] font-bold text-slate-200 cursor-pointer">
+                <input id="opt-auto-save-draft" type="checkbox" checked onchange="onSettingChange()" class="w-4 h-4 accent-indigo-500 rounded" />
+                <span>تلقائي</span>
+              </label>
+            </div>
+            <div id="draftMetaInfo" class="text-[10px] text-slate-300 bg-studio-bg border border-studio-border rounded-lg p-2">لا توجد مسودة محفوظة حالياً.</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="saveDraftNow(true)" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold">حفظ المسودة الآن</button>
+              <button onclick="restoreDraftFromIDB(true)" class="py-2 rounded-lg bg-studio-bg border border-studio-border text-slate-100 text-[11px] font-bold">استعادة المسودة</button>
+              <button onclick="exportDraftJSON()" class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-emerald-300">تصدير كملف JSON</button>
+              <label class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-blue-300 text-center cursor-pointer">
+                استيراد مسودة
+                <input type="file" accept=".json" class="hidden" onchange="importDraftJSON(event)" />
+              </label>
+            </div>
+            <button onclick="deleteDraftAndReset()" class="w-full py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-bold">
+              مسح المسودة وبدء مشروع جديد
+            </button>
+          </div>
+
+          <!-- Style Presets -->
+          <div class="bg-studio-card border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
+            <h2 class="text-xs font-extrabold text-emerald-300">✨ قوالب ستايل القناة (Presets)</h2>
+            <div class="flex gap-1.5">
+              <input id="preset-name-input" type="text" placeholder="اسم القالب..." class="flex-1 bg-studio-bg border border-studio-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500" />
+              <button onclick="saveNewPreset()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">حفظ</button>
+            </div>
+            <div id="presets-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll"></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-studio-border/60">
+              <button onclick="exportPresetsJSON()" class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-slate-200">تصدير القوالب</button>
+              <label class="py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] font-bold text-slate-200 text-center cursor-pointer">
+                استيراد القوالب
+                <input type="file" accept=".json" class="hidden" onchange="importPresetsJSON(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== LIVE PREVIEW STAGE ========== -->
+    <main class="order-1 lg:order-2 flex-1 flex flex-col gap-2.5 min-w-0">
+      <div class="relative flex-1 bg-studio-panel border border-studio-border rounded-2xl p-2.5 sm:p-4 flex items-center justify-center min-h-[38vh] lg:min-h-[calc(100vh-195px)] overflow-hidden">
+        <div id="stageWrapper" class="ratio-9-16 bg-white">
+          <canvas id="stage-canvas" width="720" height="1280" class="w-full h-full block"></canvas>
+          <!-- HTML/CSS ONLY Safe Zones Overlay (NEVER rendered to canvas or exported!) -->
+          <div id="safeZonesOverlay" class="hidden"></div>
+        </div>
+
+        <div class="absolute top-3 right-3 bg-studio-bg/85 backdrop-blur border border-studio-border px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-200 flex items-center gap-1.5 z-20">
+          <span class="w-2 h-2 rounded-full bg-studio-emerald"></span>
+          <span id="stage-indicator">جاهز للمعاينة</span>
+        </div>
+      </div>
+
+      <!-- Playback & Safe Zones Bar -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="togglePlayback()" class="w-10 h-10 rounded-xl bg-studio-primary hover:bg-blue-500 active:scale-95 text-white flex items-center justify-center shrink-0 shadow text-base">
+            <span id="icon-play">▶</span>
+            <span id="icon-pause" class="hidden">❚❚</span>
+          </button>
+          <button onclick="restartPlayback()" class="w-9 h-10 rounded-xl bg-studio-card border border-studio-border hover:border-studio-primary text-slate-200 flex items-center justify-center shrink-0 text-sm">↺</button>
+
+          <div class="flex-1 flex flex-col gap-0.5 min-w-[120px]">
+            <input id="timeline-scrubber" type="range" min="0" max="15" step="0.02" value="0" oninput="handleScrub(this.value)" class="w-full" dir="ltr" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400" dir="ltr">
+              <span id="time-current">00:00</span>
+              <span id="time-total" class="text-blue-400 font-bold">00:00</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-toggle-safe-zones" onclick="toggleSafeZones()" class="px-2.5 py-2 rounded-xl bg-studio-card border border-studio-border text-slate-300 text-[11px] font-extrabold transition">🛡️ الأمان</button>
+            <select id="opt-safe-platform" onchange="onSafePlatformChange(this.value)" class="bg-studio-card border border-studio-border rounded-xl px-2 py-2 text-[11px] font-bold text-slate-200">
+              <option value="shorts">Shorts</option>
+              <option value="reels">Reels</option>
+              <option value="tiktok">TikTok</option>
+              <option value="all" selected>الكل</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== EXPORT MODAL ==================== -->
+  <div id="export-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-studio-panel border border-studio-border rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="export-modal-title" class="text-base font-extrabold text-white">جاري تصدير الفيديو...</h3>
+        <span id="export-pct" class="font-mono text-sm font-bold text-blue-400">0%</span>
+      </div>
+      <div id="export-progress-wrap" class="space-y-2">
+        <div class="w-full h-3 bg-studio-bg rounded-full overflow-hidden border border-studio-border">
+          <div id="export-progress-bar" class="h-full bg-gradient-to-l from-blue-500 to-emerald-500 transition-all duration-150" style="width:0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="export-scene-label">جاري تجهيز السبورات...</span>
+          <span id="export-elapsed" class="font-mono" dir="ltr">00:00</span>
+        </div>
+      </div>
+      <video id="export-preview-video" controls playsinline class="hidden w-full max-h-[50vh] rounded-xl bg-black border border-studio-border"></video>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-export" onclick="cancelExport()" class="px-4 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">إلغاء</button>
+        <a id="btn-download-video" href="#" download="whiteboard-video.mp4" class="hidden px-4 py-2 rounded-xl bg-studio-emerald text-white text-xs font-extrabold">⬇️ تحميل الفيديو</a>
+        <button id="btn-close-export" onclick="closeExportModal()" class="hidden px-4 py-2 rounded-xl bg-studio-card border border-studio-border text-slate-200 text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    'use strict';
+
+    /* =====================================================================
+     * 1. CONSTANTS, STATE & BOARD ACCENT PALETTE
+     * ===================================================================== */
+    const IDB_NAME = 'WhiteboardStudioProV3';
+    const IDB_VERSION = 1;
+    const BOARD_ACCENTS = ['#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#06b6d4'];
+
+    const RESOLUTIONS = {
+      '9:16': { '480p': [480, 854], '720p': [720, 1280], '1080p': [1080, 1920] },
+      '16:9': { '480p': [854, 480], '720p': [1280, 720], '1080p': [1920, 1080] }
+    };
+
+    const DEFAULT_SETTINGS = {
+      aspectRatio: '9:16',
+      quality: '720p',
+      groupingMode: 'custom',     // 'custom' | 'global'
+      globalLayout: 'chain',      // 'single' | 'chain' | 'circle' | 'grid'
+      maxPerBoard: 3,             // 0 = all in one board
+      badgeStyle: 'circle',       // 'circle' | 'pill' | 'badge'
+      badgeColor: '#2563eb',
+      arrowColor: '#334155',
+      bgMode: 'paper',
+      drawSpeed: 0.70,
+      colorMode: 'after_lines',
+      direction: 'rtl',
+      transition: 'eraser',
+      smartCamera: false,         // OFF by default for rock-steady calm board
+      cameraZoom: 1.08,
+      showHand: true,
+      handShadow: true,
+      handScale: 100,
+      selectedDrawHandId: null,
+      selectedEraserHandId: null,
+      captionEnabled: true,
+      captionFont: 'Tajawal',
+      captionMode: 'chunks',
+      captionPos: 'bottom',
+      captionSizePct: 100,
+      captionColor: '#F5C542',
+      captionBg: '#111827',
+      captionOpacity: 85,
+      showLogo: true,
+      logoPos: 'top-right',
+      logoOpacity: 85,
+      logoSizePct: 13,
+      penSfx: false,              // OFF by default
+      penSfxVol: 30,
+      syncOffsetMs: 0,
+      safeZonesEnabled: false,
+      safeZonesPlatform: 'all',
+      autoSaveDraft: true
+    };
+
+    const app = {
+      db: null,
+      settings: { ...DEFAULT_SETTINGS },
+      width: 720,
+      height: 1280,
+      scenes: [],
+      captions: [],
+      hands: [],
+      presets: [],
+      audioBlob: null,
+      audioName: '',
+      audioType: '',
+      audioBuffer: null,
+      audioDuration: 0,
+      logoBlob: null,
+      logoName: '',
+      logoType: '',
+      logoImg: null,
+      logoUrl: null,
+      totalDuration: 0,
+      currentTime: 0,
+      isPlaying: false,
+      isExporting: false,
+      calibratingHandId: null,
+      draftSaveArmed: true,
+      draftHasChanges: false,
+      draftTimer: null
+    };
+
+    // Canvas & Offscreen Buffers
+    const stageCanvas = document.getElementById('stage-canvas');
+    const stageCtx = stageCanvas.getContext('2d');
+    const bgCanvas = document.createElement('canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgKey = '';
+    const bufA = document.createElement('canvas');
+    const ctxA = bufA.getContext('2d');
+    const bufB = document.createElement('canvas');
+    const ctxB 
